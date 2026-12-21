@@ -25,8 +25,8 @@
   <title>Installer Inventaires U sur iPhone</title>
   <link rel="icon" href="assets/logo-u-footer.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/portail.css?v=5">
-  <script defer src="assets/portail.js?v=5"></script>
+  <link rel="stylesheet" href="assets/portail.css?v=6">
+  <script defer src="assets/portail.js?v=6"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -55,7 +55,7 @@
       <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="welcome">
         <h2 id="welcome-title">Installation sur iPhone</h2>
-        <p>Installez TestFlight, puis revenez ici pour accepter l’invitation et installer Inventaires U.</p>
+        <p>Dans TestFlight, touchez «&nbsp;Accepter&nbsp;», puis «&nbsp;Installer&nbsp;».</p>
         <div class="feature">
           <span class="app-image"><img src="assets/apple-touch-icon.png" width="38" height="38" alt=""></span>
           <div class="product">
@@ -68,52 +68,11 @@
           <span id="feedback" role="status"></span>
           <input id="url" aria-label="Lien de l’invitation à copier" readonly hidden>
         </div>
-        <a class="action primary" id="invite" href="https://testflight.apple.com/join/STjHwtBS"><span>Ouvrir l’invitation</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="action primary" id="invite" href="https://testflight.apple.com/join/STjHwtBS"><span>Installer Inventaires U</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="download-link">Pas encore TestFlight ? <a href="https://apps.apple.com/fr/app/testflight/id899247664">Télécharger TestFlight</a></p>
       </div>
     </section>
     <section class="guide" aria-label="Installation sur iPhone">
-      <div class="progress" hidden>
-        <span class="step-label">
-          <span id="position" aria-live="polite" aria-atomic="true"></span>
-          <span class="previous" aria-hidden="true"></span>
-        </span>
-        <div class="track" aria-hidden="true"><i></i><i></i><i></i></div>
-      </div>
-      <div class="steps">
-
-        <details name="installation" open>
-          <summary>
-            <span class="heading"><strong>Installer TestFlight</strong><small>Télécharger l’application d’Apple.</small></span>
-            <span class="trailing"><span class="pill">Étape 1</span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></span>
-          </summary>
-          <div class="drawer"><div class="inside">
-            <p>Dans l’App Store, touchez « Obtenir », puis revenez sur cette page. TestFlight est gratuit.</p>
-            <a class="action" href="https://apps.apple.com/fr/app/testflight/id899247664"><span>Voir dans l’App Store</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <button type="button" class="advance" hidden>J’ai déjà TestFlight<svg aria-hidden="true"><use href="#chevron"/></svg></button>
-          </div></div>
-        </details>
-        <details name="installation">
-          <summary>
-            <span class="heading"><strong>Accepter l’invitation</strong><small>Rejoindre Inventaires U.</small></span>
-            <span class="trailing"><span class="pill">Étape 2</span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></span>
-          </summary>
-          <div class="drawer"><div class="inside">
-            <p>Ouvrez l’invitation sur votre iPhone, puis touchez « Accepter » dans TestFlight.</p>
-            <a class="action" href="https://testflight.apple.com/join/STjHwtBS"><span>Ouvrir l’invitation</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <button type="button" class="advance" hidden>J’ai accepté l’invitation<svg aria-hidden="true"><use href="#chevron"/></svg></button>
-          </div></div>
-        </details>
-        <details name="installation">
-          <summary>
-            <span class="heading"><strong>Installer Inventaires U</strong><small>Ajouter l’app à votre écran d’accueil.</small></span>
-            <span class="trailing"><span class="pill">Étape 3</span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></span>
-          </summary>
-          <div class="drawer"><div class="inside">
-            <p>Dans TestFlight, touchez « Installer » à côté d’Inventaires U, puis « Ouvrir ». Vous retrouverez ensuite l’icône sur votre écran d’accueil.</p>
-            <a class="action" href="https://testflight.apple.com/join/STjHwtBS"><span>Ouvrir dans TestFlight</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div></div>
-        </details>
-      </div>
       <div class="transfer">
         <img src="assets/invitation.svg" alt="QR code de l’invitation TestFlight" width="148" height="148">
         <div>
@@ -123,14 +82,55 @@
       </div>
       <details class="help">
         <summary>
-          <span class="heading"><strong>Besoin d’aide ?</strong><small>Résoudre un problème d’installation.</small></span>
+          <span class="heading"><strong>Besoin d’aide ?</strong><small>Installation en 3 étapes et dépannage.</small></span>
           <svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg>
         </summary>
         <div class="drawer"><div class="inside">
+          <div class="progress" hidden>
+            <span class="step-label">
+              <span id="position" aria-live="polite" aria-atomic="true"></span>
+              <span class="previous" aria-hidden="true"></span>
+            </span>
+            <div class="track" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="steps">
+            <details name="installation" open>
+              <summary>
+                <span class="heading"><strong>Installer TestFlight</strong><small>Télécharger l’application d’Apple.</small></span>
+                <span class="trailing"><span class="pill">Étape 1</span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></span>
+              </summary>
+              <div class="drawer"><div class="inside">
+                <p>Dans l’App Store, touchez «&nbsp;Obtenir&nbsp;», puis revenez sur cette page. TestFlight est gratuit.</p>
+                <a class="action" href="https://apps.apple.com/fr/app/testflight/id899247664"><span>Voir dans l’App Store</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                <button type="button" class="advance" hidden>J’ai déjà TestFlight<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+              </div></div>
+            </details>
+            <details name="installation">
+              <summary>
+                <span class="heading"><strong>Accepter l’invitation</strong><small>Rejoindre Inventaires U.</small></span>
+                <span class="trailing"><span class="pill">Étape 2</span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></span>
+              </summary>
+              <div class="drawer"><div class="inside">
+                <p>Ouvrez l’invitation sur votre iPhone, puis touchez «&nbsp;Accepter&nbsp;» dans TestFlight.</p>
+                <a class="action" href="https://testflight.apple.com/join/STjHwtBS"><span>Ouvrir l’invitation</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                <button type="button" class="advance" hidden>J’ai accepté l’invitation<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+              </div></div>
+            </details>
+            <details name="installation">
+              <summary>
+                <span class="heading"><strong>Installer l’application</strong><small>Ajouter l’app à votre écran d’accueil.</small></span>
+                <span class="trailing"><span class="pill">Étape 3</span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></span>
+              </summary>
+              <div class="drawer"><div class="inside">
+                <p>Dans TestFlight, touchez «&nbsp;Installer&nbsp;» à côté d’Inventaires U, puis «&nbsp;Ouvrir&nbsp;». Vous pouvez aussi activer les mises à jour automatiques dans TestFlight.</p>
+                <a class="action" href="https://testflight.apple.com/join/STjHwtBS"><span>Ouvrir dans TestFlight</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div></div>
+            </details>
+          </div>
           <h3>L’invitation ne s’ouvre pas</h3>
           <p>Vérifiez que TestFlight est installé. Ouvrez ensuite cette page dans Safari sur votre iPhone et reprenez à l’étape 2.</p>
-          <h3>Le bouton « Installer » est absent</h3>
-          <p>Si « Ouvrir » ou « Mettre à jour » apparaît, l’app est déjà installée. Si le groupe est complet ou si l’invitation est indisponible, contactez l’assistance.</p>
+          <h3>Le bouton «&nbsp;Installer&nbsp;» est absent</h3>
+          <p>Si «&nbsp;Ouvrir&nbsp;» ou «&nbsp;Mettre à jour&nbsp;» apparaît, l’app est déjà installée. Si le groupe est complet ou si l’invitation est indisponible, contactez l’assistance.</p>
           <a class="action" href="assistance.html"><span>Contacter l’assistance</span><svg aria-hidden="true"><use href="#chevron"/></svg></a>
         </div></div>
       </details>

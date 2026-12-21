@@ -1,6 +1,6 @@
 # Inventaires U · Portail d’installation
 
-Le site statique guide les testeurs sur iPhone. La page d’accueil présente les étapes et le chemin `/installation/` renvoie vers elle. L’assistance et la page de confidentialité conservent leurs adresses historiques. Cette dernière est un document préparatoire, à finaliser avant la soumission App Store.
+Le site statique guide les testeurs sur iPhone. Le bouton « Installer Inventaires U » ouvre l’invitation TestFlight. Le tiroir « Besoin d’aide ? » regroupe les trois étapes et le dépannage. Le chemin `/installation/` renvoie vers la page d’accueil. L’assistance et la page de confidentialité conservent leurs adresses historiques. Cette dernière est un document préparatoire, à finaliser avant la soumission App Store.
 
 ## Hébergement GitHub Pages
 
@@ -13,6 +13,6 @@ Le site statique guide les testeurs sur iPhone. La page d’accueil présente le
 
 - Aucun paquet à installer. Pour une vérification locale, exécuter `python3 -m http.server 8080 --bind 127.0.0.1` dans le dossier du site.
 - En cas de renouvellement du lien public TestFlight, mettre à jour les trois occurrences du lien dans `index.html` et le QR code `assets/invitation.svg`. Le bouton de copie utilise le lien du bloc de bienvenue.
-- Safari décide de l’affichage du Smart App Banner à la première visite. Au rechargement sur iOS, le portail affiche son propre bandeau App Store en haut de page. Sa fermeture est temporaire. Si le lien de téléchargement de TestFlight change, modifier également le bouton de la première étape et la balise Apple.
-- Seul le numéro de l’étape consultée est mémorisé dans la session du navigateur. Le site ne vérifie ni la présence de TestFlight ni la disponibilité des builds.
+- Safari décide de l’affichage du Smart App Banner à la première visite. Au rechargement sur iOS, le portail affiche son propre bandeau App Store en haut de page. Sa fermeture est temporaire. Si le lien de téléchargement de TestFlight change, modifier le bandeau, le lien sous le bouton principal, la première étape et la balise Apple.
+- La session du navigateur mémorise l’étape consultée et, temporairement, le passage par le lien App Store pour mettre le bouton principal en évidence au retour. Le site ne vérifie ni la présence de TestFlight ni la disponibilité des builds.
 - Conserver `sw.js` à la racine pour la transition des navigateurs qui utilisaient l’ancienne application. Le script ne supprime ni les caches ni les bases locales.

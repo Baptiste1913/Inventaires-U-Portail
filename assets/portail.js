@@ -1,5 +1,7 @@
 (() => {
   const steps = [...document.querySelectorAll('.steps details')];
+  const help = document.querySelector('.help');
+  const invite = document.getElementById('invite');
   const progress = document.querySelector('.progress');
   const label = document.getElementById('position');
   const bars = [...progress.querySelectorAll('i')];
@@ -76,16 +78,22 @@
     const player = drawer.animate([{height:start+'px'}, {height:end+'px'}], {
       duration:600, easing:easing || 'ease', fill:'both'
     });
-    players.set(card, player);
-    player.onfinish = () => {
-      if (players.get(card) !== player) return;
-      players.delete(card);
-      finish();
-      player.cancel();
+    const transition = {
+      cancel: () => player.cancel(),
+      finish: () => {
+        if (players.get(card) !== transition) return;
+        players.delete(card);
+        finish();
+        player.cancel();
+      }
     };
+    players.set(card, transition);
+    player.onfinish = transition.finish;
   }
 
   function select(index, animate = true, focus = false) {
+    // Libérer la hauteur du tiroir parent avant de redimensionner une étape.
+    players.get(help)?.finish();
     const from = label.textContent ? active : -1;
     active = index;
     if (focus) steps[index].querySelector('summary').focus({preventScroll:true});
@@ -111,13 +119,11 @@
     }
   });
   progress.hidden = false;
-  // Établir la position vide avant le premier remplissage.
-  void progress.offsetWidth;
   select(active, false);
 
-  const help = document.querySelector('.help');
   help.querySelector('summary').addEventListener('click', event => {
     event.preventDefault();
+    for (const step of steps) players.get(step)?.finish();
     fold(help, !help.open || help.classList.contains('closing'));
   });
   function settle() {
@@ -135,13 +141,41 @@
   });
   window.addEventListener('pagehide', settle);
 
+  // Un retour de l’App Store ne confirme pas l’installation de TestFlight.
+  const returnKey = 'iu-portail:retour-store';
+  let visitingStore = false;
+  let highlightTimer;
+  for (const link of document.querySelectorAll('a[href^="https://apps.apple.com/"]')) {
+    link.addEventListener('click', () => {
+      visitingStore = true;
+      try { sessionStorage.setItem(returnKey, '1'); } catch {}
+    });
+  }
+  function resume() {
+    if (document.hidden) return;
+    try {
+      visitingStore ||= sessionStorage.getItem(returnKey) === '1';
+      sessionStorage.removeItem(returnKey);
+    } catch {}
+    if (!visitingStore) return;
+    visitingStore = false;
+    if (invite.getBoundingClientRect().top < 0) {
+      invite.scrollIntoView({block:'center', behavior:reduce.matches ? 'instant' : 'smooth'});
+    }
+    invite.classList.add('resume');
+    clearTimeout(highlightTimer);
+    highlightTimer = setTimeout(() => invite.classList.remove('resume'), 2400);
+  }
+  window.addEventListener('pageshow', resume);
+  document.addEventListener('visibilitychange', resume);
+
   const copy = document.getElementById('copy');
   const fallback = document.getElementById('url');
   const feedback = document.getElementById('feedback');
   copy.hidden = false;
   let reset;
   copy.addEventListener('click', async () => {
-    const url = document.getElementById('invite').href;
+    const url = invite.href;
     try {
       await navigator.clipboard.writeText(url);
       fallback.hidden = true;

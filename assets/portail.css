@@ -141,8 +141,16 @@ h2 {font:900 28px/1.09 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvet
 .action {margin-top:16px;min-height:55px;padding:10px 16px;font-size:13.5px;font-weight:800;line-height:1.2;gap:10px;text-align:center;transform:translateY(0)}
 .document .action {background:var(--face);border:1px solid var(--border);box-shadow:var(--button-shadow)}
 .primary {margin-top:10px}
+.welcome #welcome-title+p {max-width:none;text-wrap:balance}
+.welcome .download-link {
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .4em;
+  margin:12px auto 0;color:var(--muted);font-size:12px;
+}
+.download-link a {color:var(--accent);font-weight:800;padding-block:12px;margin-block:-12px}
+.download-link a:hover {text-decoration:underline}
+.primary.resume {box-shadow:0 0 0 4px #269ebc35,0 0 18px #349b8c5c}
 .action svg,.advance svg {width:15px;height:15px;stroke-width:2.15}
-.advance svg,.help .action svg,.signature svg {transform:rotate(-90deg)}
+.advance svg,.help .action[href="assistance.html"] svg,.signature svg {transform:rotate(-90deg)}
 .action,button,a.pill {transition:transform .32s cubic-bezier(.2,1.35,.4,1),box-shadow .3s ease}
 button:active,a.pill:active {transform:translateY(1px) scale(.984);transition-duration:.11s}
 .action:active {transform:scale(.984);transition:transform .11s ease-out}
@@ -169,11 +177,15 @@ button:active,a.pill:active {transform:translateY(1px) scale(.984);transition-du
 }
 .track i.filled::after {transform:scaleX(1)}
 .track i:not(.filled)::after {transition-timing-function:var(--close)}
-.guide:has(.progress[hidden]) {padding-top:34px}
 
 /* Tiroirs de l’accueil */
-.guide {position:relative;overflow-anchor:none;padding-inline:var(--gutter)}
-.steps {display:grid;gap:13px}
+.guide {position:relative;overflow-anchor:none;padding:26px var(--gutter) 0}
+.help .progress {margin:10px auto 7px}
+.steps {margin-bottom:18px;border-bottom:var(--divider)}
+.steps details {border:0;border-radius:0;background:none;box-shadow:none}
+.steps details+details {border-top:var(--divider)}
+.steps summary {min-height:76px;padding:14px 0}
+.steps .inside {margin-inline:0;padding-top:0;border:0}
 details {position:relative;min-width:0;scroll-margin-block:18px;border:1px solid transparent;border-radius:20px;background:var(--face) padding-box;box-shadow:var(--lift)}
 summary {display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;padding:24px var(--fold-x) 14px;min-height:88px}
 summary:focus-visible {outline-offset:-4px;border-radius:20px}
@@ -192,12 +204,12 @@ summary:focus-visible {outline-offset:-4px;border-radius:20px}
   box-shadow:inset 0 0 0 .65px #3b62812c,inset 0 0 0 1.45px #ffffff73,inset 0 1px 2px #ffffffa6,0 1px 4px #2949631a;
 }
 .chevron {color:#607981;stroke-width:2.4;transition:transform .6s var(--close)}
-details[open]:not(.closing) .chevron {transform:rotate(180deg);transition-timing-function:var(--open)}
+details[open]:not(.closing)>summary .chevron {transform:rotate(180deg);transition-timing-function:var(--open)}
+details:not([open])>.drawer {display:none}
 .drawer {overflow:hidden;overflow:clip}
 .inside {margin-inline:var(--fold-x);padding:8px 0 16px;border-top:var(--divider)}
 .inside p,.transfer p {color:var(--muted);font-size:13px;line-height:1.5;text-wrap:pretty}
 .advance {display:flex;margin:6px auto -9px;min-height:44px;font-size:12px;font-weight:750;color:#000;gap:5px}
-.help {margin-top:13px}
 .inside h3 {font-size:14px;margin-bottom:4px}
 .inside p+h3 {margin-top:15px}
 footer {margin:76px 0 0;padding:22px 12px 19px;border-top:var(--divider)}
@@ -266,20 +278,12 @@ footer p {display:flex;align-items:center;justify-content:center;text-align:cent
   .inside {margin-inline:24px;padding-bottom:20px}
 }
 @media (min-width:820px) {
-  .transfer {display:flex;gap:18px;margin-top:13px;padding:17px;background:var(--face) padding-box;border-color:transparent;box-shadow:var(--lift)}
-  .transfer img {width:40%;height:auto;max-width:148px;border-radius:13px}
+  .transfer {display:flex;align-items:center;gap:18px;margin-bottom:13px;padding:17px;background:var(--face) padding-box;border-color:transparent;box-shadow:var(--lift)}
+  .transfer img {width:148px;height:auto;border-radius:13px}
   .transfer p {margin-top:7px}
 }
 @media (min-width:900px) {
-  .app {padding:20px;--gutter:0px}
-  .guide {
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
-    grid-template-areas:"status status" "steps transfer" "steps help";grid-template-rows:auto auto 1fr;column-gap:16px;
-  }
-  .progress {grid-area:status}
-  .steps {grid-area:steps}
-  .transfer {grid-area:transfer;margin-top:0;min-height:193px}
-  .help {grid-area:help}
+  .app {padding:20px}
   .inside {margin-inline:18px;padding-bottom:20px}
 }
 @media (hover:hover) {
