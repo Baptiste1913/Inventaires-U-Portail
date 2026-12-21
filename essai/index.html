@@ -2,7 +2,7 @@
 <html lang="fr"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light only"><meta name="referrer" content="no-referrer">
-<meta name="apple-itunes-app" content="app-id=899247664">
+<meta name="apple-itunes-app" content="app-id=899247664, app-argument=https://testflight.apple.com/join/STjHwtBS">
 <meta name="robots" content="noindex,nofollow">
 <title>Inventaires U · Installation sur iPhone</title>
 <style>
@@ -49,24 +49,22 @@ p{font-size:14px;line-height:1.46;color:#58646d;text-wrap:pretty}
 .sub{font-weight:550;color:#5d6e79}
 a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;color:#116f7c;text-underline-offset:3px}
 a:focus-visible{outline:2px solid #147b87;outline-offset:3px}
-#install{position:relative;display:flex;align-items:center;justify-content:center;min-height:55px;gap:10px;padding:10px 12px;color:#28343d;background:linear-gradient(90deg,#269ebc,#349b8c);border-radius:14px;font-size:14px;font-weight:800;text-decoration:none;margin:24px auto 13px;isolation:isolate;box-shadow:-3px -3px 7px #fffffffa,-6px -6px 13px #ffffff99,4px 5px 11px #5b949b47,1px 2px 4px #487e882b,inset 0 1px #ffffff7a;transition:transform .32s cubic-bezier(.2,1.35,.4,1),box-shadow .3s ease}
-#install:before{content:"";position:absolute;inset:1px;border-radius:13px;border:1px solid #007583;background:linear-gradient(145deg,#fff,#f8fafb 34%,#e5ebef);z-index:-1}
-#install:active{transform:scale(.984);transition-duration:.11s;box-shadow:0 1px 3px #487e881f}
-#install:active:before{background:linear-gradient(145deg,#e8edf1,#edf1f4 34%,#f7f9fa)}
+.primary{position:relative;display:flex;align-items:center;justify-content:center;min-height:55px;gap:10px;padding:10px 12px;color:#28343d;background:linear-gradient(90deg,#269ebc,#349b8c);border-radius:14px;font-size:14px;font-weight:800;text-decoration:none;margin:24px auto 13px;isolation:isolate;box-shadow:-3px -3px 7px #fffffffa,-6px -6px 13px #ffffff99,4px 5px 11px #5b949b47,1px 2px 4px #487e882b,inset 0 1px #ffffff7a;transition:transform .32s cubic-bezier(.2,1.35,.4,1),box-shadow .3s ease}
+.primary:before{content:"";position:absolute;inset:1px;border-radius:13px;border:1px solid #007583;background:linear-gradient(145deg,#fff,#f8fafb 34%,#e5ebef);z-index:-1}
+.primary:active{transform:scale(.984);transition-duration:.11s;box-shadow:0 1px 3px #487e881f}
+.primary:active:before{background:linear-gradient(145deg,#e8edf1,#edf1f4 34%,#f7f9fa)}
 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#guide{font-size:13px;line-height:1.55;text-wrap:balance}
-#guide b{color:#28343d}
-.first{border-top:1px solid rgba(148,173,188,.06);margin:18px 0 0;padding:16px 0 9px;font-size:13px;text-wrap:balance}
-.first a{display:inline-block;font-weight:700;min-height:44px;padding:12px 0;margin:-9px 0 -7px}
-.first{border-radius:12px;transition:background .3s ease,color .3s ease}
-.first.notice{background:#147b870d;color:#273d45}
-.first.notice strong{font-weight:750}
-.first strong{font-weight:inherit}
-@media(prefers-reduced-motion:reduce){.first,#install{transition:none}}
+[hidden]{display:none!important}
+.guide{font-size:13px;line-height:1.55;text-wrap:balance;min-height:3.1em;display:grid;place-items:center}
+.guide b{color:#28343d}
+.first{border-top:1px solid rgba(148,173,188,.06);margin:12px 0 0;padding:16px 0 9px;font-size:13px;text-wrap:balance}
+.first a{display:inline-flex;align-items:center;gap:4px;font-weight:700;min-height:44px;padding:12px 0;margin:-9px 0 -7px}
+.first svg{width:13px;height:13px}
+@media(prefers-reduced-motion:reduce){.primary{transition:none}}
 aside{display:none}
 @media(min-width:780px) and (hover:hover){aside{display:flex;gap:14px;align-items:center;margin-top:22px;text-align:left;padding:0 3px 12px}aside img{border-radius:14px}aside p{font-size:13px}aside b{display:block;color:#273039;margin-bottom:4px}}
-@media(max-height:630px){article{padding-top:19px}.icon{width:66px;height:66px}h2{margin-top:12px}#install{margin-top:18px}}
-@media(prefers-reduced-motion:no-preference){@keyframes focus{50%{box-shadow:0 0 0 4px #269ebc35,0 0 18px #349b8c5c}}#install.resume{animation:focus 1.5s ease}}
+@media(max-height:630px){article{padding-top:19px}.icon{width:66px;height:66px}h2{margin-top:12px}.primary{margin-top:18px}}
+@media(prefers-reduced-motion:no-preference){@keyframes focus{50%{box-shadow:0 0 0 4px #269ebc35,0 0 18px #349b8c5c}}.primary.resume{animation:focus 1.5s ease}}
 </style></head>
 <body>
 <main class="app">
@@ -82,61 +80,80 @@ aside{display:none}
 <img class="icon" alt="" width="88" height="88" src="../assets/apple-touch-icon.png">
 <h2>Inventaires U</h2>
 <p class="sub">Fruits et Légumes</p>
-<a id="install" href="https://testflight.apple.com/join/STjHwtBS">Installer Inventaires U <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<p id="guide" aria-live="polite">Dans TestFlight, touchez <b>Accepter</b>, puis <b>Installer</b>.</p>
-<p class="first"><strong>Vous n’avez pas TestFlight ?</strong><br><a href="https://apps.apple.com/fr/app/testflight/id899247664">Téléchargez TestFlight</a>, puis revenez ici.</p>
+<div id="start" hidden>
+  <a class="primary" href="https://apps.apple.com/fr/app/testflight/id899247664">
+    Télécharger TestFlight
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a4.5 4.5 0 0 1 .3-8.8A7 7 0 0 1 19 9a4 4 0 0 1-.4 8M12 11v10m-3-3 3 3 3-3"/></svg>
+  </a>
+  <p class="guide">Installez l’app gratuite d’Apple, puis revenez ici pour installer Inventaires U.</p>
+  <p class="first">Vous avez déjà TestFlight ?<br>
+    <a href="https://testflight.apple.com/join/STjHwtBS">Installer Inventaires U <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </p>
+</div>
+<div id="invitation">
+  <a class="primary" href="https://testflight.apple.com/join/STjHwtBS">
+    Installer Inventaires U
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+  </a>
+  <p class="guide"><span>Dans TestFlight, touchez <b>Accepter</b>, puis <b>Installer</b>.</span></p>
+  <p class="first">Vous n’avez pas TestFlight ?<br><a href="https://apps.apple.com/fr/app/testflight/id899247664">Téléchargez TestFlight</a>, puis revenez ici.</p>
+</div>
 <aside><img alt="Invitation TestFlight" width="111" height="111" src="../assets/invitation.svg"><p><b>Sur votre iPhone</b>Scannez ce code avec l’appareil photo pour ouvrir l’invitation.</p></aside>
 </article>
 </section></div>
 </main>
 <script>
 (() => {
-  const button = document.getElementById('install');
-  const guide = document.getElementById('guide');
-  const instructions = guide.cloneNode(true);
-  const download = document.querySelector('.first');
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (!ios) return;
 
-  // Safari ne confirme pas la présence de TestFlight. Le délai ne pilote
-  // que le message. Seul un toucher sur le lien de téléchargement ouvre le Store.
-  button.href = button.href.replace(/^https:/, 'itms-beta:');
-  let timer;
-  let returningFromStore = false;
-  function reset() {
-    clearTimeout(timer);
-    if (download.classList.contains('notice')) {
-      download.classList.remove('notice');
-      guide.replaceChildren(...instructions.cloneNode(true).childNodes);
+  const start = document.getElementById('start');
+  const invitation = document.getElementById('invitation');
+  const install = invitation.querySelector('.primary');
+  // Seule l’étape consultée est mémorisée dans cet onglet.
+  // Une visite de l’App Store ne confirme pas le téléchargement.
+  const key = 'iu-essai:invitation';
+  let pending = false;
+  let highlight = false;
+  let saved = false;
+  try { saved = sessionStorage.getItem(key) === '1'; } catch {}
+  start.hidden = saved;
+  invitation.hidden = !saved;
+
+  function resume() {
+    if (document.hidden) return;
+    if (pending) {
+      const restoreFocus = start.contains(document.activeElement);
+      pending = false;
+      start.hidden = true;
+      invitation.hidden = false;
+      if (restoreFocus) install.focus({preventScroll:true});
+    }
+    if (highlight) {
+      highlight = false;
+      install.classList.add('resume');
+      install.scrollIntoView({block:'nearest'});
     }
   }
-  button.addEventListener('click', () => {
-    reset();
-    returningFromStore = false;
-    timer = setTimeout(() => {
-      if (document.hidden) return;
-      guide.textContent = 'Si TestFlight ne s’ouvre pas, vérifiez qu’il est installé.';
-      download.classList.add('notice');
-    }, 1600);
+
+  // Les liens HTTPS sont suivis par Safari sur le toucher lui-même.
+  // Ni test de protocole natif, ni redirection automatique.
+  document.querySelectorAll('article a').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      try { sessionStorage.setItem(key, '1'); } catch {}
+      pending = true;
+      highlight = link.hostname === 'apps.apple.com';
+      // La fiche Apple peut se superposer sans masquer la page.
+      // Laisser le navigateur traiter le lien avant de changer la carte.
+      setTimeout(resume, 0);
+    });
   });
-  download.querySelector('a').addEventListener('click', () => {
-    reset();
-    returningFromStore = true;
-  });
-  function resume() {
-    if (!returningFromStore || document.hidden) return;
-    returningFromStore = false;
-    button.classList.add('resume');
-    button.scrollIntoView({block:'nearest'});
-  }
-  button.addEventListener('animationend', () => button.classList.remove('resume'));
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) reset();
-    else resume();
-  });
-  window.addEventListener('pagehide', reset);
+  install.addEventListener('animationend', () => install.classList.remove('resume'));
   window.addEventListener('pageshow', resume);
+  document.addEventListener('visibilitychange', resume);
 })();
 </script>
 </body></html>
