@@ -41,33 +41,52 @@ main{
 .panel{display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;padding:18px 14px 32px}
 .panel:before{content:"";position:absolute;inset:0 0 auto;height:36px;background:linear-gradient(white,transparent);z-index:1;pointer-events:none}
 section{width:min(100%,414px);position:relative;text-align:center;isolation:isolate}
-section:before,section:after{content:"";position:absolute;inset:-62px -40px 10%;background:radial-gradient(ellipse at 29% 42%,#f4598966,transparent 52%),radial-gradient(ellipse at 75% 39%,#2cba9e8c,transparent 56%),radial-gradient(ellipse at 57% 72%,#309bee66,transparent 55%);filter:blur(30px);z-index:-1}
-section:after{
-  background:radial-gradient(ellipse at 30% 36%,#60dbff99,transparent 56%),radial-gradient(ellipse at 69% 52%,#2184ff88,transparent 60%),radial-gradient(ellipse at 44% 69%,#768bff52,transparent 54%);
+/* Deux halos frôlent le bord supérieur et le bord inférieur.
+   Le masque garde la diffusion près de la carte, même sur grand écran. */
+.lights{
+  position:absolute;inset:-28px -14px;z-index:-1;overflow:hidden;pointer-events:none;
+  --fade-x:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);
+  --fade-y:linear-gradient(transparent,#000 38px,#000 calc(100% - 38px),transparent);
+  -webkit-mask-image:var(--fade-x),var(--fade-y);-webkit-mask-composite:source-in;
+  mask-image:var(--fade-x),var(--fade-y);mask-composite:intersect;
 }
-section:before{opacity:0}
-section.ready:before{opacity:1}
-section.ready:after{opacity:0}
-article{display:grid;border:1px solid #fffffff0;border-radius:20px;padding:31px 21px 8px;background:linear-gradient(125deg,#ffffff95,#ffffffc4);box-shadow:0 23px 30px -18px #5369791d;-webkit-backdrop-filter:blur(27px) saturate(1.09);backdrop-filter:blur(27px) saturate(1.09)}
+.lights i{position:absolute;width:76%;height:65%;opacity:.58}
+.lights i:nth-child(1){top:-10%;left:-1%;--from:#34c6ff;--to:#f3417c}
+.lights i:nth-child(2){top:14%;right:-2%;--from:#1764fb;--to:#309bee}
+.lights i:nth-child(3){bottom:-9%;right:5%;--from:#3687ff;--to:#15b896}
+.lights b,.lights b:before,.lights b:after{position:absolute;inset:0}
+.lights b:before,.lights b:after{
+  content:"";background:radial-gradient(ellipse closest-side,currentColor 0%,transparent 100%);
+}
+.lights b:before{color:var(--from)}
+.lights b:after{color:var(--to);opacity:0}
+.ready .lights b:before{opacity:0}
+.ready .lights b:after{opacity:1}
+.ready .lights i:nth-child(1) b{transform:translate(-9%,6%) scale(1.05)}
+.ready .lights i:nth-child(2) b{transform:translate(-28%,8%) scale(1.1)}
+.ready .lights i:nth-child(3) b{transform:translate(12%,-3%) scale(1.04)}
+article{display:grid;border:1px solid #fffffff0;border-radius:20px;padding:31px 21px 8px;background:linear-gradient(125deg,#ffffff95,#ffffffc4);box-shadow:0 23px 30px -18px #5369791d;isolation:isolate}
 .icon{width:88px;height:88px;border-radius:22.37%;display:block;margin:auto;box-shadow:0 5px 15px #273d5024,0 0 0 1px #ffffffbb}
-.icon.flight{
-  background:center/58% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M5 17a4.5 4.5 0 0 1 .3-8.8A7 7 0 0 1 19 9a4 4 0 0 1-.4 8M12 11v10m-3-3 3 3 3-3'/%3E%3C/svg%3E"),
-    radial-gradient(circle,transparent 58%,#ffffff50 58.5%,transparent 60%),
-    repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#ffffff1a calc(20% - 1px) 20%),
-    repeating-linear-gradient(0deg,transparent 0 calc(20% - 1px),#ffffff1a calc(20% - 1px) 20%),
-    linear-gradient(160deg,#55d7ff,#0b7df4 64%,#0861e8);
-}
 .stage{grid-area:1/1;min-width:0}
 .stage[inert]{visibility:hidden;pointer-events:none}
-.stage.exiting[inert]{visibility:visible}
+.stage.exiting[inert]{visibility:visible;z-index:1}
+.exiting .primary,.exiting .primary:before{background:none;box-shadow:none;border-color:transparent;transition:none}
+.exiting .first{border-color:transparent}
+.exiting .primary svg{visibility:hidden}
+@supports(grid-template-rows:subgrid){
+  .stage{display:grid;grid-template-columns:minmax(0,1fr);grid-row:1 / span 6;grid-template-rows:subgrid}
+  .primary{width:100%}
+}
+
 .identity{display:flow-root}
+.identity :is(h2,.sub){width:fit-content;margin-inline:auto}
 h2{font-size:29px;font-weight:850;letter-spacing:-.045em;line-height:1.12;margin:17px 0 4px;color:#242f37}
 p{font-size:14px;line-height:1.46;color:#58646d;text-wrap:pretty}
 .sub{font-weight:550;color:#5d6e79}
 a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;color:#116f7c;text-underline-offset:3px}
 a:focus-visible{outline:2px solid #147b87;outline-offset:3px}
 .primary{position:relative;display:flex;align-items:center;justify-content:center;min-height:55px;gap:10px;padding:10px 12px;color:#28343d;background:linear-gradient(90deg,#269ebc,#349b8c);border-radius:14px;font-size:14px;font-weight:800;text-decoration:none;margin:24px auto 13px;isolation:isolate;box-shadow:-3px -3px 7px #fffffffa,-6px -6px 13px #ffffff99,4px 5px 11px #5b949b47,1px 2px 4px #487e882b,inset 0 1px #ffffff7a;transition:transform .32s cubic-bezier(.2,1.35,.4,1),box-shadow .3s ease}
-.primary span{display:inline-flex;align-items:center;gap:10px}
+.primary>span{display:inline-flex;align-items:center;gap:10px}
 .primary:before{content:"";position:absolute;inset:1px;border-radius:13px;border:1px solid #007583;background:linear-gradient(145deg,#fff,#f8fafb 34%,#e5ebef);z-index:-1}
 .primary:active{transform:scale(.984);transition-duration:.11s;box-shadow:0 1px 3px #487e881f}
 .primary:active:before{background:linear-gradient(145deg,#e8edf1,#edf1f4 34%,#f7f9fa)}
@@ -78,38 +97,36 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .first{border-top:1px solid rgba(148,173,188,.06);margin:12px 0 0;padding:16px 0 9px;font-size:13px;text-wrap:balance}
 .first a{display:inline-flex;align-items:center;gap:4px;font-weight:700;min-height:44px;padding:12px 0;margin:-9px 0 -7px}
 .first svg{width:13px;height:13px}
-.first{min-height:76px;display:grid;align-content:center;justify-items:center}
+.first{min-height:76px;display:grid;place-items:center}
+.extra{display:grid;justify-items:center}
 .live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){.primary{transition:none}}
 aside{display:none}
 @media(min-width:780px) and (hover:hover){aside{display:flex;gap:14px;align-items:center;margin-top:22px;text-align:left;padding:0 3px 12px}aside img{border-radius:14px}aside p{font-size:13px}aside b{display:block;color:#273039;margin-bottom:4px}}
 @media(max-height:630px){article{padding-top:19px}.icon{width:66px;height:66px}h2{margin-top:12px}.primary{margin-top:18px}}
-/* Les deux faces partagent la même grille et les mêmes dimensions.
-   Les contours de la carte et du bouton restent immobiles. */
+/* Le mouvement de l’accueil ne redémarre jamais pendant le morphing.
+   Les enveloppes internes portent le déplacement et le changement de couleur. */
 @media(prefers-reduced-motion:no-preference){
-  section:before,section:after{transition:opacity .94s cubic-bezier(.25,.65,.25,1)}
-  .identity{--delay:40ms}
-  .primary span{--delay:85ms}
-  .guide{--delay:120ms}
-  .first,aside{--delay:150ms}
-  .exiting :is(.icon,.identity,.primary span,.guide,.first,aside){
-    animation:leave .29s cubic-bezier(.35,0,.56,.8) var(--delay,0ms) both;
-  }
-  .entering :is(.icon,.identity,.primary span,.guide,.first,aside){
-    animation:arrive .65s cubic-bezier(.18,.83,.22,1) calc(290ms + var(--delay,0ms)) both;
-  }
-  .exiting .icon{animation-name:leaveIcon}
-  .entering .icon{animation-name:arriveIcon;animation-delay:190ms}
-  .exiting .primary:before,.exiting .primary{background:none;box-shadow:none;border-color:transparent;transition:none}
-  .exiting{z-index:1}
-  @keyframes leave{to{opacity:0;transform:translateY(-9px)}}
-  @keyframes arrive{from{opacity:0;transform:translateY(13px)}}
-  @keyframes leaveIcon{to{opacity:0;transform:translateY(-10px) scale(.86) rotate(-6deg)}}
-  @keyframes arriveIcon{
-    from{opacity:0;transform:translateY(14px) scale(.84) rotate(6deg)}
-    68%{opacity:1;transform:translateY(-1px) scale(1.025)}
-    to{opacity:1;transform:none}
-  }
+  .lights i:nth-child(1){animation:iuHomeBackdropRed 10s ease-in-out -2s infinite}
+  .lights i:nth-child(2){animation:iuHomeBackdropBlue 13s ease-in-out -6s infinite}
+  .lights i:nth-child(3){animation:iuHomeBackdropGreen 17s ease-in-out -11s infinite}
+  .lights b{transition:transform 1.16s cubic-bezier(.36,0,.14,1)}
+  .lights b:before,.lights b:after{transition:opacity 1.04s cubic-bezier(.38,0,.22,1)}
+}
+@keyframes iuHomeBackdropRed{
+ 0%,100%{opacity:.72;transform:translate3d(0,0,0) scale(1.04);}
+ 36%{opacity:.10;transform:translate3d(12px,9px,0) scale(.94);}
+ 71%{opacity:.62;transform:translate3d(-6px,-5px,0) scale(1.11);}
+}
+@keyframes iuHomeBackdropBlue{
+ 0%,100%{opacity:.69;transform:translate3d(0,0,0) scale(1.02);}
+ 43%{opacity:.12;transform:translate3d(-12px,8px,0) scale(.92);}
+ 73%{opacity:.73;transform:translate3d(11px,-9px,0) scale(1.10);}
+}
+@keyframes iuHomeBackdropGreen{
+ 0%,100%{opacity:.70;transform:translate3d(0,0,0) scale(1.03);}
+ 31%{opacity:.13;transform:translate3d(-10px,-7px,0) scale(.93);}
+ 77%{opacity:.73;transform:translate3d(12px,10px,0) scale(1.12);}
 }
 </style></head>
 <body>
@@ -122,21 +139,22 @@ aside{display:none}
   </div>
 </header>
 <div class="panel"><section>
+<div class="lights" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <article>
   <div id="start" class="stage">
-    <div class="icon flight" aria-hidden="true"></div>
+    <img class="icon" alt="" width="88" height="88" src="testflight.webp">
     <div class="identity">
       <h2>TestFlight</h2>
       <p class="sub">Apple</p>
     </div>
     <a class="primary" href="https://apps.apple.com/fr/app/testflight/id899247664">
-      <span>Télécharger TestFlight
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a4.5 4.5 0 0 1 .3-8.8A7 7 0 0 1 19 9a4 4 0 0 1-.4 8M12 11v10m-3-3 3 3 3-3"/></svg>
+      <span><span class="label">Télécharger TestFlight</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
       </span>
     </a>
-    <p class="guide">Installez TestFlight, puis revenez ici pour installer Inventaires U.</p>
+    <p class="guide"><span>Installez TestFlight, puis revenez ici pour installer Inventaires U.</span></p>
     <p class="first">
-      <a id="skip" href="https://testflight.apple.com/join/STjHwtBS">J’ai déjà TestFlight <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <span class="extra"><a id="skip" href="https://testflight.apple.com/join/STjHwtBS">J’ai déjà TestFlight <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></span>
     </p>
     <aside><img alt="QR code du portail d’installation" width="111" height="111" src="portail.svg"><p><b>Continuer sur iPhone</b>Scannez ce code pour ouvrir le portail sur votre iPhone.</p></aside>
   </div>
@@ -144,15 +162,15 @@ aside{display:none}
     <img class="icon" alt="" width="88" height="88" src="../assets/apple-touch-icon.png">
     <div class="identity">
       <h2>Inventaires U</h2>
-      <p class="sub">Fruits et Légumes</p>
+      <p class="sub">Utilitaire d’inventaire</p>
     </div>
     <a class="primary" href="https://testflight.apple.com/join/STjHwtBS">
-      <span>Installer Inventaires U
+      <span><span class="label">Installer Inventaires U</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
       </span>
     </a>
     <p class="guide"><span>Dans TestFlight, touchez <b>Accepter</b>, puis <b>Installer</b>.</span></p>
-    <p class="first"><span>Vous n’avez pas TestFlight ?</span><span><a href="https://apps.apple.com/fr/app/testflight/id899247664">Téléchargez TestFlight</a>, puis revenez ici.</span></p>
+    <p class="first"><span class="extra"><span>Vous n’avez pas TestFlight ?</span><span><a href="https://apps.apple.com/fr/app/testflight/id899247664">Téléchargez TestFlight</a>, puis revenez ici.</span></span></p>
     <aside><img alt="Invitation TestFlight" width="111" height="111" src="../assets/invitation.svg"><p><b>Sur votre iPhone</b>Scannez ce code avec l’appareil photo pour ouvrir l’invitation.</p></aside>
   </div>
 </article>
@@ -179,6 +197,61 @@ aside{display:none}
     } catch { /* La transition fonctionne aussi sans stockage. */ }
   }
 
+  // Chaque paire partage une trajectoire et une taille intermédiaire.
+  // Les mesures sont lues avant l’animation, jamais pendant le défilement.
+  function morph() {
+    const pairs = ['.icon', 'h2', '.sub', '.primary .label', '.primary svg',
+      '.guide span', '.extra', 'aside img', 'aside p'].map(selector => {
+      const from = start.querySelector(selector);
+      const to = invitation.querySelector(selector);
+      return { selector, from, to, a:from.getBoundingClientRect(), b:to.getBoundingClientRect() };
+    });
+    const running = [];
+    function animate(node, frames, delay=0, duration=900) {
+      running.push(node.animate(frames, {duration, delay, fill:'both', easing:'cubic-bezier(.42,0,.18,1)'}));
+    }
+    start.classList.add('exiting');
+    for (const [index, pair] of pairs.entries()) {
+      const {selector, from, to, a, b} = pair;
+      if (!a.width || !b.width) continue;
+      const dx = b.left + b.width/2 - a.left - a.width/2;
+      const dy = b.top + b.height/2 - a.top - a.height/2;
+      const delay = Math.min(index, 6) * 15;
+      if (selector === '.primary svg') {
+        // La même flèche suit le libellé, sans dédoubler le contour du bouton.
+        animate(to, [{transform:'translateX('+(-dx)+'px)'},{transform:'none'}], 45);
+        continue;
+      }
+      if (selector === '.icon') {
+        const shape = [
+          {transform:'scale(1)',borderRadius:'22.37%',filter:'blur(0px)'},
+          {transform:'scale(.91)',borderRadius:'44%',filter:'blur(2px)',offset:.43},
+          {transform:'scale(1.024)',borderRadius:'25%',filter:'blur(0px)',offset:.78},
+          {transform:'scale(1)',borderRadius:'22.37%',filter:'blur(0px)'}
+        ];
+        animate(from, shape);
+        animate(to, shape);
+        animate(from, [{opacity:1},{opacity:1,offset:.21},{opacity:0,offset:.68},{opacity:0}]);
+        continue;
+      }
+      // Une déformation légère rassemble les deux textes au même point.
+      const scale = Math.max(.73, Math.min(1.37, Math.sqrt(b.width/a.width)));
+      const height = Math.max(.8, Math.min(1.25, Math.sqrt(b.height/a.height)));
+      const middle = (dir, ratio, y) =>
+        'translate('+dir*dx/2+'px,'+dir*dy/2+'px) scale('+ratio+','+y*.94+')';
+      const crisp = {opacity:1,filter:'blur(0px)',transform:'none'};
+      const soft = {opacity:0,filter:'blur(4px)'};
+      const out = {...soft,transform:middle(1,scale,height)};
+      const enter = {...soft,transform:middle(-1,1/scale,1/height)};
+      animate(from, [crisp,{...crisp,offset:.10},{...out,offset:.62},out],delay);
+      animate(to, [enter,{...enter,offset:.34},{...crisp,offset:.92},crisp],delay);
+    }
+    Promise.allSettled(running.map(animation => animation.finished)).then(() => {
+      start.classList.remove('exiting');
+      running.forEach(animation => animation.cancel());
+    });
+  }
+
   function showInvitation() {
     if (!pending || document.hidden) return;
     clearTimeout(fallback);
@@ -187,14 +260,7 @@ aside{display:none}
     const moveFocus = start.contains(document.activeElement);
     invitation.removeAttribute('inert');
     invitation.removeAttribute('aria-hidden');
-    if (!motion.matches) {
-      start.classList.add('exiting');
-      invitation.classList.add('entering');
-      setTimeout(() => {
-        start.classList.remove('exiting');
-        invitation.classList.remove('entering');
-      }, 1200);
-    }
+    if (!motion.matches && start.animate) morph();
     start.setAttribute('inert', '');
     start.setAttribute('aria-hidden', 'true');
     document.querySelector('section').classList.add('ready');
