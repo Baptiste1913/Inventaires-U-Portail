@@ -12,6 +12,6 @@ Le site statique guide les testeurs sur iPhone. La page d’accueil présente le
 ## Maintenance
 
 - Aucun paquet à installer. Pour une vérification locale, exécuter `python3 -m http.server 8080 --bind 127.0.0.1` dans le dossier du site.
-- En cas de renouvellement du lien public TestFlight, mettre à jour les deux liens dans `index.html` et le QR code `assets/invitation.svg`. Le bouton de copie utilise le premier lien d’invitation.
+- En cas de renouvellement du lien public TestFlight, mettre à jour les trois occurrences du lien dans `index.html` et le QR code `assets/invitation.svg`. Le bouton de copie utilise le lien du bloc de bienvenue.
 - Seul le numéro de l’étape consultée est mémorisé dans la session du navigateur. Le site ne vérifie ni la présence de TestFlight ni la disponibilité des builds.
 - Conserver `sw.js` à la racine pour la transition des navigateurs qui utilisaient l’ancienne application. Le script ne supprime ni les caches ni les bases locales.

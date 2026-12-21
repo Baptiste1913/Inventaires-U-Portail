@@ -1,61 +1,117 @@
 (() => {
   const steps = [...document.querySelectorAll('.steps details')];
-  const track = document.querySelector('.track');
-  const label = document.querySelector('#position');
+  const progress = document.querySelector('.progress');
+  const label = document.getElementById('position');
+  const bars = [...progress.querySelectorAll('i')];
   const key = 'iu-portail:etape';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const players = new Map();
+  const styles = getComputedStyle(document.documentElement);
   let active = 0;
   try {
     const saved = Number(sessionStorage.getItem(key));
-    if (steps[saved]) active = saved;
-  } catch { /* La navigation fonctionne aussi sans stockage. */ }
+    if (steps[saved] || saved === -1) active = saved;
+  } catch { /* Stockage facultatif. */ }
 
-  function select(index, focus = false) {
-    active = index;
-    steps.forEach((step, i) => {
-      step.open = i === index;
-      track.children[i].classList.toggle('filled', i <= index);
-    });
-    label.textContent = 'Étape ' + (index + 1) + ' sur ' + steps.length;
-    try { sessionStorage.setItem(key, String(index)); } catch {}
-    if (focus) {
-      const current = steps[index];
-      current.querySelector('summary').focus({preventScroll: true});
-      current.scrollIntoView({block: 'nearest', behavior: reduce.matches ? 'instant' : 'smooth'});
+  // Les tiroirs HTML restent utilisables sans le script. Une fois le script
+  // chargé, on attend la fin de la fermeture avant de retirer l’attribut open.
+  function fold(card, open, animate = true, reveal = false) {
+    const drawer = card.querySelector('.drawer');
+    const summary = card.querySelector('summary');
+    const previous = players.get(card);
+    const start = card.open ? drawer.getBoundingClientRect().height : 0;
+    previous?.cancel();
+    players.delete(card);
+    if (open) card.open = true;
+    card.classList.toggle('closing', !open && card.open);
+    drawer.inert = !open;
+    summary.setAttribute('aria-expanded', String(open));
+    const end = open ? drawer.firstElementChild.getBoundingClientRect().height : 0;
+
+    function finish() {
+      card.open = open;
+      card.classList.remove('closing');
+      if (reveal) card.scrollIntoView({block:'nearest',behavior:reduce.matches ? 'instant' : 'smooth'});
     }
+
+    if (!animate || reduce.matches || !drawer.animate || Math.abs(start - end) < .5) {
+      finish();
+      return;
+    }
+    // Pendant un échange, le contenu sortant libère exactement la place
+    // occupée par le suivant, sans repousser les cartes plus bas.
+    const paired = active >= 0 && steps.includes(card);
+    const easing = styles.getPropertyValue(open || paired ? '--open' : '--close').trim();
+    const player = drawer.animate([{height:start+'px'}, {height:end+'px'}], {
+      duration:600, easing:easing || 'ease', fill:'both'
+    });
+    players.set(card, player);
+    player.onfinish = () => {
+      if (players.get(card) !== player) return;
+      players.delete(card);
+      finish();
+      player.cancel();
+    };
   }
 
-  track.hidden = false;
-  select(active);
-  steps.forEach((step, i) => {
-    step.addEventListener('toggle', () => {
-      if (step.open && i !== active) select(i);
-      if (!step.open && !steps.some(item => item.open)) {
-        label.textContent = '3 étapes';
-        for (const bar of track.children) bar.classList.remove('filled');
-        active = -1;
+  function select(index, animate = true, focus = false) {
+    active = index;
+    if (focus) steps[index].querySelector('summary').focus({preventScroll:true});
+    steps.forEach((card, i) => {
+      if (!animate || i === index || (card.open && !card.classList.contains('closing'))) {
+        fold(card, i === index, animate, focus && i === index);
       }
+      bars[i].classList.toggle('filled', i <= index);
     });
-    const advance = step.querySelector('.advance');
+    label.textContent = index < 0 ? '3 étapes' : 'Étape ' + (index + 1) + ' sur ' + steps.length;
+    try { sessionStorage.setItem(key, String(index)); } catch {}
+  }
+
+  steps.forEach((card, i) => {
+    card.removeAttribute('name');
+    card.querySelector('summary').addEventListener('click', event => {
+      event.preventDefault();
+      select(active === i ? -1 : i);
+    });
+    const advance = card.querySelector('.advance');
     if (advance) {
       advance.hidden = false;
-      advance.addEventListener('click', () => select(i + 1, true));
+      advance.addEventListener('click', () => select(i + 1, true, true));
     }
   });
+  select(active, false);
+  progress.hidden = false;
 
-  // Le portail ne peut pas savoir si une installation a réussi sur l’iPhone.
-  const copy = document.querySelector('#copy');
-  const fallback = document.querySelector('#url');
+  const help = document.querySelector('.help');
+  help.querySelector('summary').addEventListener('click', event => {
+    event.preventDefault();
+    fold(help, !help.open || help.classList.contains('closing'));
+  });
+  function settle() {
+    for (const player of players.values()) player.finish();
+  }
+  reduce.addEventListener('change', settle);
+  // Safari redimensionne aussi la hauteur pendant le défilement.
+  let width = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (width !== window.innerWidth) settle();
+    width = window.innerWidth;
+  });
+  window.addEventListener('pagehide', settle);
+
+  const copy = document.getElementById('copy');
+  const fallback = document.getElementById('url');
+  const feedback = document.getElementById('feedback');
   copy.hidden = false;
   let reset;
   copy.addEventListener('click', async () => {
-    const url = document.querySelector('#invite').href;
+    const url = document.getElementById('invite').href;
     try {
       await navigator.clipboard.writeText(url);
-      const text = copy.querySelector('span');
-      text.textContent = 'Lien copié';
+      fallback.hidden = true;
+      feedback.textContent = 'Lien copié';
       clearTimeout(reset);
-      reset = setTimeout(() => { text.textContent = 'Copier le lien'; }, 2200);
+      reset = setTimeout(() => { feedback.textContent = ''; }, 2200);
     } catch {
       fallback.value = url;
       fallback.hidden = false;

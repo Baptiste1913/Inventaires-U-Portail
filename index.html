@@ -6,97 +6,122 @@
   <meta name="apple-itunes-app" content="app-id=899247664">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#f1f6f9">
+  <meta name="theme-color" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101c25">
   <meta name="description" content="Installez la bêta d’Inventaires U sur votre iPhone avec TestFlight.">
   <title>Installer Inventaires U sur iPhone</title>
   <link rel="icon" href="assets/logo-u-footer.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/portail.css">
-  <script defer src="assets/portail.js"></script>
+  <link rel="stylesheet" href="assets/portail.css?v=2">
+  <script defer src="assets/portail.js?v=2"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
   </svg>
-  <main>
-    <header>
+  <main class="app">
+    <header class="header">
+      <img class="logo" src="assets/logo-u.png" width="62" height="62" alt="Logo U">
       <div class="brand">
-        <img src="assets/logo-u-footer.png" width="62" height="59" alt="">
-        <div>
-          <p class="eyebrow">Fruits et légumes</p>
-          <h1>Inventaires U</h1>
-        </div>
-      </div>
-      <p class="intro">Installez la version bêta sur votre iPhone avec TestFlight.</p>
-      <div class="transfer">
-        <img src="assets/invitation.svg" alt="QR code de l’invitation TestFlight" width="148" height="148">
-        <div>
-          <h2>Continuer sur iPhone</h2>
-          <p>Scannez ce code avec l’appareil photo de votre iPhone pour ouvrir l’invitation.</p>
-          <button type="button" id="copy" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></svg>
-            <span aria-live="polite">Copier le lien</span>
-          </button>
-          <input id="url" aria-label="Lien de l’invitation à copier" readonly hidden>
-        </div>
+        <span class="kicker">Portail d’installation</span>
+        <h1>Utilitaire d’inventaire</h1>
       </div>
     </header>
-    <section class="guide" aria-labelledby="guide-title">
-      <div class="progress">
-        <div><h2 id="guide-title">Installation sur iPhone</h2><span id="position" aria-live="polite"></span></div>
-        <div class="track" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+    <section class="intro" aria-labelledby="welcome-title">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="welcome">
+        <h2 id="welcome-title">Bienvenue dans votre espace</h2>
+        <p>Installez la version bêta d’Inventaires U sur votre iPhone avec TestFlight.</p>
+        <div class="feature">
+          <img src="assets/apple-touch-icon.png" width="68" height="68" alt="">
+          <div class="product">
+            <strong>Inventaires U</strong>
+            <span>Fruits et Légumes</span>
+          </div>
+          <button type="button" class="copy" id="copy" aria-label="Copier le lien d’invitation" title="Copier le lien d’invitation" hidden>
+            <svg aria-hidden="true"><use href="#copy-icon"/></svg>
+          </button>
+          <span id="feedback" role="status"></span>
+          <input id="url" aria-label="Lien de l’invitation à copier" readonly hidden>
+        </div>
+        <div class="transfer">
+          <img src="assets/invitation.svg" alt="QR code de l’invitation TestFlight" width="148" height="148">
+          <div>
+            <h3>Continuer sur iPhone</h3>
+            <p>Scannez ce code avec l’appareil photo de votre iPhone pour ouvrir l’invitation dans TestFlight.</p>
+          </div>
+        </div>
+        <a class="action primary" id="invite" href="https://testflight.apple.com/join/STjHwtBS">Ouvrir l’invitation<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section class="guide" aria-label="Installation sur iPhone">
+      <div class="progress" hidden>
+        <span id="position" aria-live="polite"></span>
+        <div class="track" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
       <div class="steps">
+
         <details name="installation" open>
           <summary>
-            <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 17a5 5 0 0 1-.7-9.9 7 7 0 0 1 13.1 1.7A4.3 4.3 0 0 1 19 17M12 11v10m-3-3 3 3 3-3"/></svg></span>
-            <span>Installer TestFlight</span>
+            <span class="heading"><strong>Installer TestFlight</strong><small>Télécharger l’application d’Apple.</small></span>
+            <span class="pill">Étape 1</span>
             <svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg>
           </summary>
-          <div class="inside">
-            <p>Téléchargez TestFlight, l’application gratuite d’Apple pour tester les versions bêta. Revenez ensuite sur cette page.</p>
+          <div class="drawer"><div class="inside">
+            <p>Dans l’App Store, touchez « Obtenir », puis revenez sur cette page. TestFlight est gratuit.</p>
             <a class="action" href="https://apps.apple.com/fr/app/testflight/id899247664">Voir dans l’App Store<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <button type="button" class="advance" hidden>J’ai déjà TestFlight<svg aria-hidden="true"><use href="#next"/></svg></button>
-          </div>
+            <button type="button" class="advance" hidden>J’ai déjà TestFlight<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          </div></div>
         </details>
         <details name="installation">
           <summary>
-            <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 8 9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0 0 9 6 9-6M3 20l6-6m12 6-6-6"/></svg></span>
-            <span>Rejoindre la bêta</span>
+            <span class="heading"><strong>Rejoindre la bêta</strong><small>Accepter votre invitation.</small></span>
+            <span class="pill">Étape 2</span>
             <svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg>
           </summary>
-          <div class="inside">
-            <p>Ouvrez l’invitation sur votre iPhone, puis touchez « Accepter » dans TestFlight.</p>
-            <a class="action" id="invite" href="https://testflight.apple.com/join/STjHwtBS">Ouvrir l’invitation<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <button type="button" class="advance" hidden>J’ai accepté l’invitation<svg aria-hidden="true"><use href="#next"/></svg></button>
-          </div>
+          <div class="drawer"><div class="inside">
+            <p>Sur votre iPhone, ouvrez le lien ci-dessous. Dans TestFlight, touchez « Accepter » pour rejoindre la bêta d’Inventaires U.</p>
+            <a class="action" href="https://testflight.apple.com/join/STjHwtBS">Ouvrir l’invitation<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <button type="button" class="advance" hidden>J’ai accepté l’invitation<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          </div></div>
         </details>
         <details name="installation">
           <summary>
-            <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5.5" y="1.8" width="13" height="20.4" rx="3.3"/><path d="M10 5h4m-3 14h2"/></svg></span>
-            <span>Installer Inventaires U</span>
+            <span class="heading"><strong>Installer Inventaires U</strong><small>Ajouter l’app à votre écran d’accueil.</small></span>
+            <span class="pill">Étape 3</span>
             <svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg>
           </summary>
-          <div class="inside">
-            <p>Dans TestFlight, touchez « Installer » à côté d’Inventaires U, puis « Ouvrir ». L’icône apparaît sur votre écran d’accueil.</p>
+          <div class="drawer"><div class="inside">
+            <p>Dans TestFlight, touchez « Installer » à côté d’Inventaires U, puis « Ouvrir ». Vous retrouverez ensuite l’icône sur votre écran d’accueil.</p>
             <a class="action" href="https://testflight.apple.com/join/STjHwtBS">Ouvrir dans TestFlight<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
+          </div></div>
         </details>
       </div>
       <details class="help">
-        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5c-1.2.7-1.6 1.1-1.6 2.5M12 17h.01"/></svg>Besoin d’aide ?</summary>
-        <div class="answers">
+        <summary>
+          <span class="heading"><strong>Besoin d’aide ?</strong><small>Résoudre un problème d’installation.</small></span>
+          <svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg>
+        </summary>
+        <div class="drawer"><div class="inside">
           <h3>L’invitation ne s’ouvre pas</h3>
-          <p>Vérifiez que TestFlight est installé, puis ouvrez cette page dans Safari sur votre iPhone et reprenez à l’étape 2.</p>
+          <p>Vérifiez que TestFlight est installé. Ouvrez ensuite cette page dans Safari sur votre iPhone et reprenez à l’étape 2.</p>
           <h3>Le bouton « Installer » est absent</h3>
           <p>Si « Ouvrir » ou « Mettre à jour » apparaît, l’app est déjà installée. Si la bêta est complète ou indisponible, contactez l’assistance.</p>
-          <a href="assistance.html">Contacter l’assistance<svg aria-hidden="true"><use href="#next"/></svg></a>
-        </div>
+          <a class="action" href="assistance.html">Contacter l’assistance<svg aria-hidden="true"><use href="#chevron"/></svg></a>
+        </div></div>
       </details>
     </section>
+    <footer>
+      <div class="signature">
+        <img src="assets/logo-u-footer.png" width="42" height="40" alt="">
+        <div><strong>Utilitaire d’inventaire</strong><span>Fruits &amp; Légumes</span></div>
+        <a class="pill" href="assistance.html">Assistance<svg aria-hidden="true"><use href="#chevron"/></svg></a>
+      </div>
+      <p><svg aria-hidden="true"><use href="#lock"/></svg>Outil indépendant · Utilisation non commerciale uniquement</p>
+    </footer>
   </main>
 </body>
 </html>
