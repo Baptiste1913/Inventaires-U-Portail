@@ -13,14 +13,14 @@
   --ring:linear-gradient(90deg,#269ebc 0%,#349b8c 100%); --line:#007583; --border:#d2dbe2;
   --open:cubic-bezier(.30,0,.32,1); --close:cubic-bezier(.68,0,.70,1);
   font:16px Arial,Helvetica,sans-serif;font-synthesis:none;
-  color:var(--ink); background:var(--paper); -webkit-text-size-adjust:100%;
+  color:var(--ink); background:var(--base); -webkit-text-size-adjust:100%;
 }
 * {box-sizing:border-box}
 [hidden],summary::-webkit-details-marker {display:none!important}
 body,h1,h2,h3,p {margin:0}
 body {
   min-height:100vh; min-height:100svh;
-  background:linear-gradient(var(--paper),#fafbfc 330px,var(--base) 780px);
+  background:linear-gradient(var(--paper),#fafbfc 330px,var(--base) min(780px,90%));
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 main {max-width:960px;margin:auto;overflow-x:clip}
@@ -32,24 +32,35 @@ button,a {display:inline-flex;align-items:center;justify-content:center;gap:9px;
 button {border:none;padding:0;background:none}
 button,summary {-webkit-user-select:none;user-select:none}
 a:focus-visible,button:focus-visible,summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+/* Cet accès disparaît avec le haut de page au défilement. */
+.store-banner {display:none}
+.show-store .store-banner {
+  display:flex;align-items:center;gap:10px;max-width:960px;margin:auto;padding:10px 16px 10px 0;
+  background:var(--paper);border-bottom:1px solid #e4e9ec;
+  font:15px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+.dismiss {width:44px;height:44px;color:#657480;margin-right:-7px}
+.dismiss svg {width:16px;height:16px}
+.download {width:44px;height:44px;padding:7px;stroke-width:1.55;border-radius:10px;color:white;background:linear-gradient(#38aafa,#0875e7)}
+.store-banner small {display:block;margin-top:3px;color:var(--muted);font-size:12px}
+.store-banner a {margin-left:auto;min-height:44px;font-size:14px;font-weight:600;color:#0566ce}
 .header {display:flex;align-items:center;gap:12px;padding:28px 18px 9px;min-height:99px;background:white}
 .logo {flex:none;width:57px;height:57px}
 .brand {display:grid;min-width:0;align-content:center;gap:4px;text-transform:uppercase}
 .kicker {color:var(--accent);font:800 clamp(10px,2.2vw,11px)/1.25 Arial,Helvetica,sans-serif;letter-spacing:.115em}
-h1,.signature strong {color:#273039;font-size:clamp(16px,4.4vw,20px);line-height:1.13;font-weight:900;
+h1,.signature strong,.product strong {color:#273039;font-size:clamp(16px,4.4vw,20px);line-height:1.13;font-weight:900;
   letter-spacing:-.45px;-webkit-text-stroke:.65px currentColor;text-rendering:geometricPrecision}
 
 /* Lumières du bloc d’installation, indépendantes du contenu. */
 .intro {position:relative;isolation:isolate;margin-top:-20px;padding:22px 13px 0}
 .lights {
   position:absolute;z-index:-1;inset:-64px -36px -179px;pointer-events:none;
-  mask-image:radial-gradient(ellipse 72% 67% at 50% 48%,#000 46%,rgba(0,0,0,.85) 65%,rgba(0,0,0,.40) 84%,transparent);
+  mask-image:linear-gradient(#0000,#000 22%,#000 calc(100% - 255px),#0000 calc(100% - 157px));
 }
 .lights i {position:absolute;border-radius:50%;filter:blur(25px)}
 .lights i:nth-child(1) {left:2%;top:78px;width:clamp(275px,51%,455px);height:clamp(285px,57vw,405px);background:radial-gradient(ellipse at 47% 49%,#f3417cad,#f4598957 33%,#f459891b 63%,transparent 91%);animation:red 10s ease-in-out -2s infinite}
 .lights i:nth-child(2) {left:31%;top:min(112px,calc(100% - clamp(300px,59vw,420px) - 190px));width:clamp(285px,51%,465px);height:clamp(300px,59vw,420px);background:radial-gradient(#309beea8,#3ca8ed54 37%,#3ca8ed1a 65%,transparent 94%);animation:blue 13s ease-in-out -6s infinite}
 .lights i:nth-child(3) {right:1%;bottom:217px;width:clamp(275px,51%,455px);height:clamp(300px,62vw,445px);background:radial-gradient(ellipse at 54% 51%,#15b896a6,#2cba9e57 37%,#2cba9e1b 65%,transparent 92%);animation:green 17s ease-in-out -11s infinite}
-.lights i:nth-child(4) {left:-24px;top:calc(64% - 100px);width:clamp(180px,41%,310px);height:clamp(195px,45vw,320px);background:radial-gradient(#28abd387,#30b6d640 37%,#30b6d614 65%,transparent 94%);animation:blue 17s ease-in-out -10s infinite}
 @keyframes red {
   0%,100% {opacity:.72;transform:scale(1.04)}
   36% {opacity:.1;transform:translate(12px,9px) scale(.94)}
@@ -75,26 +86,30 @@ h1,.signature strong {color:#273039;font-size:clamp(16px,4.4vw,20px);line-height
 }
 h2 {font:900 28px/1.09 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;color:var(--title);text-wrap:balance}
 #welcome-title {text-wrap:wrap}
-.welcome>p,.welcome header p {margin:9px 0 1px;max-width:45ch;font-size:clamp(11.5px,2.65vw,13.5px);font-weight:650;line-height:1.5;color:#73818a}
-/* Fiche de l’application, avec la typographie système iOS. */
-.feature,.transfer {display:flex;align-items:center;gap:12px;padding:10px 12px;margin-top:16px}
+.welcome>p,.welcome header p,.product span {font-weight:650}
+.welcome>p,.welcome header p {margin:9px 0 1px;max-width:45ch;font-size:clamp(11.5px,2.65vw,13.5px);line-height:1.5;color:#73818a}
+/* Même surface que le rappel de l’accueil, avec un visuel carré compact. */
 .feature {
-  position:relative;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-  background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.86);
-  -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+  display:flex;position:relative;align-items:center;flex-wrap:wrap;gap:10px;
+  padding:10px 12px;margin-top:15px;color:#283d45;
 }
-.feature img {display:block;border-radius:22.37%;box-shadow:0 0 0 .5px rgba(0,0,0,.10)}
-@supports (corner-shape:squircle) {
-  .feature img {border-radius:36%;corner-shape:squircle}
+.app-image {
+  display:grid;place-items:center;flex:none;width:48px;height:48px;
+  background:#fff;border:1px solid rgba(125,145,157,.15);border-radius:10px;overflow:hidden;
 }
-.product {flex:1;min-width:0}
-.product strong {display:block;color:#000;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.43px}
-.product span {display:block;color:#636366;font-size:13px;line-height:18px;font-weight:400;letter-spacing:-.08px;margin-top:2px}
-.copy {position:relative;flex:none;width:44px;height:44px;margin-right:-5px;color:#007aff;border-radius:50%}
-.copy::before {content:"";position:absolute;inset:5px;border-radius:50%;background:rgba(118,118,128,.12)}
-.copy svg {position:relative;width:19px;height:19px;stroke-width:1.85}
-.copy.copied {color:#248a3d}
-#feedback {position:absolute;right:9px;bottom:5px;color:#248a3d;font-size:10px;font-weight:600}
+.app-image img {display:block;border-radius:22.37%}
+.product {flex:1;min-width:0;display:grid;gap:2px}
+.product strong {color:#171c20;font-size:14px;line-height:1.3}
+.product span {color:#657782;font-size:11px;line-height:14px}
+.copy {position:relative;flex:none;width:44px;height:44px;margin-right:-12px;color:#15191d;border-radius:50%}
+.copy svg {width:16px;height:16px;stroke-width:2.1}
+.copy::before {
+  content:"";position:absolute;top:1px;right:14px;width:6px;height:6px;border-radius:50%;
+  background:#a2afb7;box-shadow:0 0 0 3px rgba(145,160,169,.11);
+}
+.copy.copied::before {background:#2ac78f;box-shadow:0 0 0 3px #2ac78f21,0 0 9px #2ac78f52}
+.copy.copied {color:#157959}
+#feedback {position:absolute;right:8px;bottom:4px;color:#12654b;font-size:10px;font-weight:600}
 #url {width:100%;padding:8px;font-size:16px;border:1px solid var(--border);border-radius:10px}
 .transfer {display:none}
 /* Même anneau extérieur et même surface intérieure que #startSession. */
@@ -143,9 +158,17 @@ button:active,a.pill:active {transform:translateY(1px) scale(.984);transition-du
   transition:--iu-press-c1 .11s ease-out,--iu-press-c2 .11s ease-out,--iu-press-c3 .11s ease-out,box-shadow .11s ease-out;
 }
 .progress {width:198px;max-width:100%;min-height:30px;margin:15px auto 34px;gap:14px;font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.step-label {display:grid;place-items:center;min-width:7em;line-height:16px;overflow:hidden;white-space:nowrap}
+.step-label span {grid-area:1/1}
+.previous {opacity:0}
 .track {display:flex;gap:4px}
 .track i {width:18px;height:4px;border-radius:4px;background:var(--border);overflow:hidden}
-.track i.filled {background:var(--ring)}
+.track i::after {
+  content:"";display:block;width:100%;height:100%;background:var(--ring);border-radius:inherit;
+  transform-origin:left;transform:scaleX(0);transition:transform .46s var(--open) var(--lag,0ms);
+}
+.track i.filled::after {transform:scaleX(1)}
+.track i:not(.filled)::after {transition-timing-function:var(--close)}
 .guide:has(.progress[hidden]) {padding-top:34px}
 
 /* Tiroirs de l’accueil */
@@ -173,7 +196,7 @@ details[open]:not(.closing) .chevron {transform:rotate(180deg);transition-timing
 .drawer {overflow:hidden;overflow:clip}
 .inside {margin-inline:var(--fold-x);padding:8px 0 16px;border-top:var(--divider)}
 .inside p,.transfer p {color:var(--muted);font-size:13px;line-height:1.5;text-wrap:pretty}
-.advance {display:flex;margin:6px auto -9px;min-height:44px;font-size:12px;font-weight:750;color:var(--accent);gap:5px}
+.advance {display:flex;margin:6px auto -9px;min-height:44px;font-size:12px;font-weight:750;color:#000;gap:5px}
 .help {margin-top:13px}
 .inside h3 {font-size:14px;margin-bottom:4px}
 .inside p+h3 {margin-top:15px}
@@ -222,8 +245,7 @@ footer p {display:flex;align-items:center;justify-content:center;text-align:cent
   .signature strong {font-size:clamp(12px,3.6vw,15px)}
 }
 @media (max-width:350px) {
-  .feature {gap:9px;padding-inline:10px}
-  .feature img {width:56px;height:56px}
+  .feature {gap:8px;padding-left:10px}
   .signature {gap:8px;min-height:36px}
   .signature img {width:36px;height:auto}
   footer {padding-inline:5px}
@@ -284,5 +306,6 @@ footer p {display:flex;align-items:center;justify-content:center;text-align:cent
   .lights {display:none}
   .app :is(.action,.progress)::before,.app :is(.action,.progress)::after {display:none}
   .action,.progress,.pill,details,.welcome {border:1px solid CanvasText}
+  .track i::after {display:none}
   .track i.filled {background:Highlight;forced-color-adjust:none}
 }

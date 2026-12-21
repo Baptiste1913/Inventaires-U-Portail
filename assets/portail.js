@@ -13,6 +13,37 @@
     if (steps[saved] || saved === -1) active = saved;
   } catch { /* Stockage facultatif. */ }
 
+  document.querySelector('.dismiss').addEventListener('click', () => {
+    document.documentElement.classList.remove('show-store');
+  });
+
+  // Le cadre reste immobile. Seul le libellé courant est annoncé par VoiceOver.
+  const previousLabel = progress.querySelector('.previous');
+  function updateProgress(index, from) {
+    const forward = index > from;
+    const shift = forward ? 12 : -12;
+    const old = label.textContent;
+    label.textContent = index < 0 ? steps.length + ' étapes' : 'Étape ' + (index + 1) + ' sur ' + steps.length;
+    previousLabel.textContent = old;
+    if (!reduce.matches && label.animate) {
+      for (const node of [label, previousLabel]) {
+        node.getAnimations().forEach(player => player.cancel());
+      }
+      const timing = {duration:420, easing:styles.getPropertyValue('--open').trim()};
+      if (old) previousLabel.animate([
+        {opacity:1,transform:'translateY(0)'}, {opacity:0,transform:'translateY('+(-shift)+'px)'}
+      ], timing);
+      label.animate([
+        {opacity:0,transform:'translateY('+shift+'px)'}, {opacity:1,transform:'translateY(0)'}
+      ], timing);
+    }
+    bars.forEach((bar, i) => {
+      const order = forward ? i - from - 1 : from - i;
+      bar.style.setProperty('--lag', Math.max(0, order) * 65 + 'ms');
+      bar.classList.toggle('filled', i <= index);
+    });
+  }
+
   // Les tiroirs HTML restent utilisables sans le script. Une fois le script
   // chargé, on attend la fin de la fermeture avant de retirer l’attribut open.
   function fold(card, open, animate = true, reveal = false) {
@@ -55,15 +86,15 @@
   }
 
   function select(index, animate = true, focus = false) {
+    const from = label.textContent ? active : -1;
     active = index;
     if (focus) steps[index].querySelector('summary').focus({preventScroll:true});
     steps.forEach((card, i) => {
       if (!animate || i === index || (card.open && !card.classList.contains('closing'))) {
         fold(card, i === index, animate, focus && i === index);
       }
-      bars[i].classList.toggle('filled', i <= index);
     });
-    label.textContent = index < 0 ? '3 étapes' : 'Étape ' + (index + 1) + ' sur ' + steps.length;
+    updateProgress(index, from);
     try { sessionStorage.setItem(key, String(index)); } catch {}
   }
 
@@ -79,8 +110,10 @@
       advance.addEventListener('click', () => select(i + 1, true, true));
     }
   });
-  select(active, false);
   progress.hidden = false;
+  // Établir la position vide avant le premier remplissage.
+  void progress.offsetWidth;
+  select(active, false);
 
   const help = document.querySelector('.help');
   help.querySelector('summary').addEventListener('click', event => {
@@ -88,6 +121,9 @@
     fold(help, !help.open || help.classList.contains('closing'));
   });
   function settle() {
+    for (const node of [label, previousLabel]) {
+      node.getAnimations?.().forEach(player => player.cancel());
+    }
     for (const player of players.values()) player.finish();
   }
   reduce.addEventListener('change', settle);
