@@ -110,37 +110,14 @@
       await navigator.clipboard.writeText(url);
       fallback.hidden = true;
       feedback.textContent = 'Lien copié';
+      copy.classList.add('copied');
       clearTimeout(reset);
-      reset = setTimeout(() => { feedback.textContent = ''; }, 2200);
+      reset = setTimeout(() => { feedback.textContent = ''; copy.classList.remove('copied'); }, 2200);
     } catch {
       fallback.value = url;
       fallback.hidden = false;
       fallback.focus();
       fallback.select();
     }
-  });
-})();
-
-// Le bandeau du portail reste indépendant de la Smart App Banner de Safari.
-(() => {
-  const bar = document.querySelector('.testflight-bar');
-  const header = document.querySelector('.header');
-  if (!bar || !header || !('IntersectionObserver' in window)) return;
-  const key = 'iu-portail:masquer-testflight';
-  try {
-    if (sessionStorage.getItem(key) === '1') return;
-  } catch {}
-  const observer = new IntersectionObserver(([entry]) => {
-    const visible = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
-    bar.inert = !visible;
-    bar.classList.toggle('visible', visible);
-  });
-  bar.inert = true;
-  bar.hidden = false;
-  observer.observe(header);
-  bar.querySelector('.dismiss').addEventListener('click', () => {
-    observer.disconnect();
-    bar.hidden = true;
-    try { sessionStorage.setItem(key, '1'); } catch {}
   });
 })();
