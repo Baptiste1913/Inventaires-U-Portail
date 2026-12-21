@@ -2,21 +2,53 @@
 <html lang="fr"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light only"><meta name="referrer" content="no-referrer">
+<meta name="apple-itunes-app" content="app-id=899247664">
 <meta name="robots" content="noindex,nofollow">
 <title>Inventaires U · Installation sur iPhone</title>
 <style>
-*{box-sizing:border-box}body,h1,p,ol{margin:0}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}
 body{background:#f7f8fa;color:#273039;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
-main{min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:max(20px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));background:linear-gradient(white,#f7f8fa 92%)}
+main{
+  min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:linear-gradient(white 100px,#f7f8fa 92%);overflow:hidden;
+}
+/* En-tête de l’accueil Inventaires U. */
+.header{
+  display:flex;align-items:center;gap:13px;width:100%;margin-inline:auto;
+  padding:26px 22px 8px;min-height:97px;background:white;
+  font:16px Arial,Helvetica,sans-serif;font-synthesis:none;color:#202126;
+}
+.logo{flex:none;width:62px;height:62px}
+.brand{display:grid;min-width:0;align-content:center;gap:4px}
+.kicker{color:#147b87;font-size:clamp(10px,2.2vw,11px);font-weight:800;line-height:1.25;letter-spacing:.115em}
+.brand h1{
+  color:#273039;font-size:clamp(17px,3.9vw,22px);line-height:1.13;font-weight:900;
+  letter-spacing:-.45px;-webkit-text-stroke:.65px currentColor;text-rendering:geometricPrecision;overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  .header{padding:28px 18px 9px;min-height:99px;gap:12px}
+  .logo{width:57px;height:57px}
+  .brand h1{font-size:clamp(16px,4.4vw,20px)}
+}
+@media(max-width:380px){
+  .header{padding:25px 14px 16px;min-height:93px;gap:10px}
+  .logo{width:52px;height:52px}
+  .brand h1{font-size:clamp(15px,4.5vw,18px)}
+}
+@media(min-width:681px){.header{padding-inline:24px}}
+@media(min-width:900px){.header{width:calc(100% - 40px);max-width:920px;margin-top:20px;border-radius:18px 18px 0 0}}
+.panel{display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;padding:18px 14px 32px}
+.panel:before{content:"";position:absolute;inset:0 0 auto;height:36px;background:linear-gradient(white,transparent);z-index:1;pointer-events:none}
 section{width:min(100%,414px);position:relative;text-align:center;isolation:isolate}
 section:before{content:"";position:absolute;inset:-62px -40px 10%;background:radial-gradient(ellipse at 29% 42%,#f4598966,transparent 52%),radial-gradient(ellipse at 75% 39%,#2cba9e8c,transparent 56%),radial-gradient(ellipse at 57% 72%,#309bee66,transparent 55%);filter:blur(30px);z-index:-1}
 article{border:1px solid #fffffff0;border-radius:20px;padding:31px 21px 8px;background:linear-gradient(125deg,#ffffff95,#ffffffc4);box-shadow:0 23px 30px -18px #5369791d;-webkit-backdrop-filter:blur(27px) saturate(1.09);backdrop-filter:blur(27px) saturate(1.09)}
 .icon{width:88px;height:88px;border-radius:22.37%;display:block;margin:auto;box-shadow:0 5px 15px #273d5024,0 0 0 1px #ffffffbb}
-h1{font-size:29px;font-weight:850;letter-spacing:-.045em;line-height:1.12;margin:17px 0 4px;color:#242f37}
+h2{font-size:29px;font-weight:850;letter-spacing:-.045em;line-height:1.12;margin:17px 0 4px;color:#242f37}
 p{font-size:14px;line-height:1.46;color:#58646d;text-wrap:pretty}
 .sub{font-weight:550;color:#5d6e79}
-a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;color:#116f7c;text-underline-offset:3px}
-a:focus-visible,summary:focus-visible{outline:2px solid #147b87;outline-offset:3px}
+a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;color:#116f7c;text-underline-offset:3px}
+a:focus-visible{outline:2px solid #147b87;outline-offset:3px}
 #install{position:relative;display:flex;align-items:center;justify-content:center;min-height:55px;gap:10px;padding:10px 12px;color:#28343d;background:linear-gradient(90deg,#269ebc,#349b8c);border-radius:14px;font-size:14px;font-weight:800;text-decoration:none;margin:24px auto 13px;isolation:isolate;box-shadow:-3px -3px 7px #fffffffa,-6px -6px 13px #ffffff99,4px 5px 11px #5b949b47,1px 2px 4px #487e882b,inset 0 1px #ffffff7a;transition:transform .32s cubic-bezier(.2,1.35,.4,1),box-shadow .3s ease}
 #install:before{content:"";position:absolute;inset:1px;border-radius:13px;border:1px solid #007583;background:linear-gradient(145deg,#fff,#f8fafb 34%,#e5ebef);z-index:-1}
 #install:active{transform:scale(.984);transition-duration:.11s;box-shadow:0 1px 3px #487e881f}
@@ -24,144 +56,87 @@ a:focus-visible,summary:focus-visible{outline:2px solid #147b87;outline-offset:3
 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #guide{font-size:13px;line-height:1.55;text-wrap:balance}
 #guide b{color:#28343d}
-.first{border-top:1px solid rgba(148,173,188,.18);margin:18px 0 0;padding:16px 0 9px;font-size:13px;text-wrap:balance}
+.first{border-top:1px solid rgba(148,173,188,.06);margin:18px 0 0;padding:16px 0 9px;font-size:13px;text-wrap:balance}
 .first a{display:inline-block;font-weight:700;min-height:44px;padding:12px 0;margin:-9px 0 -7px}
-details{margin-top:13px}
-summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;list-style:none;font-size:13px;font-weight:700;color:#465d68}
-summary::-webkit-details-marker{display:none}
-summary svg{width:14px;transition:transform .45s cubic-bezier(.3,0,.32,1)}
-details[open] svg{transform:rotate(180deg)}
-ol{list-style:none;text-align:left;background:linear-gradient(145deg,#fff,#f8fafb 34%,#e5ebef);border-radius:20px;padding:4px 17px;box-shadow:2px 2px 5px #9cadbd2d,inset .5px .5px 0 #ffffff7a;counter-reset:step}
-li{display:flex;align-items:center;padding:15px 0;gap:12px;line-height:1.5;font-size:13px;counter-increment:step}
-li:before{content:counter(step);display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;font-weight:800;background:linear-gradient(145deg,#e1edf0,#ffffff55);box-shadow:inset 0 0 0 .65px #3b62812c;color:#48616b}
-li+li{border-top:1px solid rgba(148,173,188,.06)}
-.support{display:inline-flex;align-items:center;min-height:48px;font-size:13px}
+.first{border-radius:12px;transition:background .3s ease,color .3s ease}
+.first.notice{background:#147b870d;color:#273d45}
+.first.notice strong{font-weight:750}
+.first strong{font-weight:inherit}
+@media(prefers-reduced-motion:reduce){.first,#install{transition:none}}
 aside{display:none}
 @media(min-width:780px) and (hover:hover){aside{display:flex;gap:14px;align-items:center;margin-top:22px;text-align:left;padding:0 3px 12px}aside img{border-radius:14px}aside p{font-size:13px}aside b{display:block;color:#273039;margin-bottom:4px}}
-@media(max-height:630px){article{padding-top:19px}.icon{width:66px;height:66px}h1{margin-top:12px}#install{margin-top:18px}}
+@media(max-height:630px){article{padding-top:19px}.icon{width:66px;height:66px}h2{margin-top:12px}#install{margin-top:18px}}
 @media(prefers-reduced-motion:no-preference){@keyframes focus{50%{box-shadow:0 0 0 4px #269ebc35,0 0 18px #349b8c5c}}#install.resume{animation:focus 1.5s ease}}
-#alternative{font-size:13px;margin:6px 0 -7px}
-#alternative a{display:inline-block;padding:12px 0;font-weight:650}
 </style></head>
-<body><main><section>
+<body>
+<main class="app">
+<header class="header">
+  <img alt="Logo U" class="logo" src="../assets/logo-u.png" width="62" height="62">
+  <div class="brand">
+    <span class="kicker">PORTAIL D’INSTALLATION</span>
+    <h1>UTILITAIRE D’INVENTAIRE</h1>
+  </div>
+</header>
+<div class="panel"><section>
 <article>
 <img class="icon" alt="" width="88" height="88" src="../assets/apple-touch-icon.png">
-<h1>Inventaires U</h1>
+<h2>Inventaires U</h2>
 <p class="sub">Fruits et Légumes</p>
 <a id="install" href="https://testflight.apple.com/join/STjHwtBS">Installer Inventaires U <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <p id="guide" aria-live="polite">Dans TestFlight, touchez <b>Accepter</b>, puis <b>Installer</b>.</p>
-<p id="alternative" hidden><a href="https://testflight.apple.com/join/STjHwtBS">Essayer le lien web d’Apple</a></p>
-<p class="first"><span id="hint">Vous n’avez pas TestFlight ?</span><br><a href="https://apps.apple.com/fr/app/testflight/id899247664">Téléchargez TestFlight</a>, puis revenez ici.</p>
+<p class="first"><strong>Vous n’avez pas TestFlight ?</strong><br><a href="https://apps.apple.com/fr/app/testflight/id899247664">Téléchargez TestFlight</a>, puis revenez ici.</p>
 <aside><img alt="Invitation TestFlight" width="111" height="111" src="../assets/invitation.svg"><p><b>Sur votre iPhone</b>Scannez ce code avec l’appareil photo pour ouvrir l’invitation.</p></aside>
 </article>
-<details><summary>Besoin d’aide ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<ol>
-<li><span>Si nécessaire, installez <a href="https://apps.apple.com/fr/app/testflight/id899247664">TestFlight</a>, l’app gratuite d’Apple, puis revenez sur cette page.</span></li>
-<li><span>Touchez <b>Installer Inventaires U</b>, puis <b>Accepter</b>. Si TestFlight ne s’ouvre pas, utilisez <a href="https://testflight.apple.com/join/STjHwtBS">le lien web d’Apple</a>.</span></li>
-<li><span>Touchez <b>Installer</b>, puis <b>Ouvrir</b>. Si vous voyez déjà <b>Ouvrir</b>, l’app est installée.</span></li>
-</ol>
-<a class="support" href="https://inventaires-u.com/assistance.html">Contacter l’assistance</a>
-</details></section></main>
+</section></div>
+</main>
 <script>
 (() => {
   const button = document.getElementById('install');
   const guide = document.getElementById('guide');
-  const hint = document.getElementById('hint');
-  const alternative = document.getElementById('alternative');
-  const store = document.querySelector('.first a');
+  const instructions = guide.cloneNode(true);
+  const download = document.querySelector('.first');
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (!ios) return;
 
-  // Le lien natif est suivi par Safari au toucher, sans redirection initiale.
-  const invitation = new URL(button.href);
-  button.href = 'itms-beta://' + invitation.host + invitation.pathname;
-  const returnKey = 'iu-essai:retour-store';
-  const delay = 2200;
+  // Safari ne confirme pas la présence de TestFlight. Le délai ne pilote
+  // que le message. Seul un toucher sur le lien de téléchargement ouvre le Store.
+  button.href = button.href.replace(/^https:/, 'itms-beta:');
   let timer;
-  let lostFocus = false;
-  let visitingStore = false;
-  let triedStore = false;
-
-  function cancelTimer() {
+  let returningFromStore = false;
+  function reset() {
     clearTimeout(timer);
-    timer = undefined;
-    lostFocus = false;
+    if (download.classList.contains('notice')) {
+      download.classList.remove('notice');
+      guide.replaceChildren(...instructions.cloneNode(true).childNodes);
+    }
   }
-
-  function storeVisit() {
-    cancelTimer();
-    visitingStore = true;
-    triedStore = true;
-    try { sessionStorage.setItem(returnKey, '1'); } catch {}
-  }
-
+  button.addEventListener('click', () => {
+    reset();
+    returningFromStore = false;
+    timer = setTimeout(() => {
+      if (document.hidden) return;
+      guide.textContent = 'Si TestFlight ne s’ouvre pas, vérifiez qu’il est installé.';
+      download.classList.add('notice');
+    }, 1600);
+  });
+  download.querySelector('a').addEventListener('click', () => {
+    reset();
+    returningFromStore = true;
+  });
   function resume() {
-    if (document.hidden) return;
-    try {
-      visitingStore ||= sessionStorage.getItem(returnKey) === '1';
-      sessionStorage.removeItem(returnKey);
-    } catch {}
-    if (!visitingStore) return;
-    visitingStore = false;
-    triedStore = true;
-    guide.textContent = 'TestFlight est installé ? Touchez le bouton ci-dessus, puis « Accepter » et « Installer ».';
-    hint.textContent = 'Besoin de télécharger TestFlight ?';
-    alternative.hidden = true;
+    if (!returningFromStore || document.hidden) return;
+    returningFromStore = false;
     button.classList.add('resume');
     button.scrollIntoView({block:'nearest'});
   }
-
-  function showAlternative() {
-    cancelTimer();
-    alternative.hidden = false;
-    guide.textContent = 'Si TestFlight ne s’ouvre pas, utilisez le lien ci-dessous.';
-  }
-
-  button.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
-        event.ctrlKey || event.shiftKey || event.altKey) return;
-    cancelTimer();
-    const started = Date.now();
-    timer = setTimeout(() => {
-      timer = undefined;
-      // Safari ne donne pas l’état d’installation. Ne jamais relancer le Store
-      // au retour d’une app, après une suspension ou après un premier passage.
-      if (document.hidden) return;
-      if (triedStore || !document.hasFocus() || Date.now() - started > delay + 900) {
-        showAlternative();
-        return;
-      }
-      storeVisit();
-      showAlternative();
-      window.location.assign(store.href);
-    }, delay);
-  });
-
-  // Renoncer au départ automatique si l’utilisateur change d’action,
-  // si une boîte de dialogue prend le focus ou si iOS quitte Safari.
-  window.addEventListener('blur', () => {
-    if (timer === undefined) return;
-    cancelTimer();
-    lostFocus = true;
-  });
-  window.addEventListener('focus', () => {
-    if (lostFocus && !document.hidden) showAlternative();
-  });
-  window.addEventListener('pagehide', cancelTimer);
+  button.addEventListener('animationend', () => button.classList.remove('resume'));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) cancelTimer();
+    if (document.hidden) reset();
     else resume();
   });
-  for (const type of ['pointerdown', 'keydown', 'click']) {
-    document.addEventListener(type, event => {
-      if (!button.contains(event.target) || event.key === 'Escape') cancelTimer();
-    }, true);
-  }
-  for (const link of document.querySelectorAll('a[href^="https://apps.apple.com/"]')) {
-    link.addEventListener('click', storeVisit);
-  }
-  button.addEventListener('animationend', () => button.classList.remove('resume'));
+  window.addEventListener('pagehide', reset);
   window.addEventListener('pageshow', resume);
 })();
-</script></body></html>
+</script>
+</body></html>
