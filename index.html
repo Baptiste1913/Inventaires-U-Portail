@@ -2,18 +2,18 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-itunes-app" content="app-id=899247664">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffffff">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101c25">
   <meta name="description" content="Installez la bêta d’Inventaires U sur votre iPhone avec TestFlight.">
   <title>Installer Inventaires U sur iPhone</title>
   <link rel="icon" href="assets/logo-u-footer.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/portail.css?v=2">
-  <script defer src="assets/portail.js?v=2"></script>
+  <link rel="stylesheet" href="assets/portail.css?v=3">
+  <script defer src="assets/portail.js?v=3"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -22,6 +22,16 @@
     <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></symbol>
     <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
   </svg>
+  <aside class="testflight-bar" aria-label="Téléchargement de TestFlight" hidden>
+    <div class="testflight-info">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 17a4.5 4.5 0 0 1-.2-8.8A7 7 0 0 1 19 9a4 4 0 0 1-.4 8M12 11v10m-3-3 3 3 3-3"/></svg>
+      <span><strong>TestFlight</strong><small>Apple · Gratuit</small></span>
+    </div>
+    <a class="store" href="https://apps.apple.com/fr/app/testflight/id899247664" aria-label="Voir TestFlight dans l’App Store">App Store<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button class="dismiss" type="button" aria-label="Masquer le bandeau TestFlight">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+  </aside>
   <main class="app">
     <header class="header">
       <img class="logo" src="assets/logo-u.png" width="62" height="62" alt="Logo U">
@@ -33,13 +43,13 @@
     <section class="intro" aria-labelledby="welcome-title">
       <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="welcome">
-        <h2 id="welcome-title">Bienvenue dans votre espace</h2>
-        <p>Installez la version bêta d’Inventaires U sur votre iPhone avec TestFlight.</p>
+        <h2 id="welcome-title">Installation sur iPhone</h2>
+        <p>Installez TestFlight depuis l’App Store, puis revenez ici. Ouvrez l’invitation et touchez « Accepter », puis « Installer ».</p>
         <div class="feature">
           <img src="assets/apple-touch-icon.png" width="68" height="68" alt="">
           <div class="product">
             <strong>Inventaires U</strong>
-            <span>Fruits et Légumes</span>
+            <span>Fruits et Légumes · Bêta</span>
           </div>
           <button type="button" class="copy" id="copy" aria-label="Copier le lien d’invitation" title="Copier le lien d’invitation" hidden>
             <svg aria-hidden="true"><use href="#copy-icon"/></svg>
@@ -54,7 +64,7 @@
             <p>Scannez ce code avec l’appareil photo de votre iPhone pour ouvrir l’invitation dans TestFlight.</p>
           </div>
         </div>
-        <a class="action primary" id="invite" href="https://testflight.apple.com/join/STjHwtBS">Ouvrir l’invitation<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="action primary" id="invite" href="https://testflight.apple.com/join/STjHwtBS"><span>Ouvrir l’invitation</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
     <section class="guide" aria-label="Installation sur iPhone">
@@ -72,7 +82,7 @@
           </summary>
           <div class="drawer"><div class="inside">
             <p>Dans l’App Store, touchez « Obtenir », puis revenez sur cette page. TestFlight est gratuit.</p>
-            <a class="action" href="https://apps.apple.com/fr/app/testflight/id899247664">Voir dans l’App Store<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="action" href="https://apps.apple.com/fr/app/testflight/id899247664"><span>Voir dans l’App Store</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <button type="button" class="advance" hidden>J’ai déjà TestFlight<svg aria-hidden="true"><use href="#chevron"/></svg></button>
           </div></div>
         </details>
@@ -84,7 +94,7 @@
           </summary>
           <div class="drawer"><div class="inside">
             <p>Sur votre iPhone, ouvrez le lien ci-dessous. Dans TestFlight, touchez « Accepter » pour rejoindre la bêta d’Inventaires U.</p>
-            <a class="action" href="https://testflight.apple.com/join/STjHwtBS">Ouvrir l’invitation<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="action" href="https://testflight.apple.com/join/STjHwtBS"><span>Ouvrir l’invitation</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <button type="button" class="advance" hidden>J’ai accepté l’invitation<svg aria-hidden="true"><use href="#chevron"/></svg></button>
           </div></div>
         </details>
@@ -96,7 +106,7 @@
           </summary>
           <div class="drawer"><div class="inside">
             <p>Dans TestFlight, touchez « Installer » à côté d’Inventaires U, puis « Ouvrir ». Vous retrouverez ensuite l’icône sur votre écran d’accueil.</p>
-            <a class="action" href="https://testflight.apple.com/join/STjHwtBS">Ouvrir dans TestFlight<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="action" href="https://testflight.apple.com/join/STjHwtBS"><span>Ouvrir dans TestFlight</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div></div>
         </details>
       </div>
@@ -110,7 +120,7 @@
           <p>Vérifiez que TestFlight est installé. Ouvrez ensuite cette page dans Safari sur votre iPhone et reprenez à l’étape 2.</p>
           <h3>Le bouton « Installer » est absent</h3>
           <p>Si « Ouvrir » ou « Mettre à jour » apparaît, l’app est déjà installée. Si la bêta est complète ou indisponible, contactez l’assistance.</p>
-          <a class="action" href="assistance.html">Contacter l’assistance<svg aria-hidden="true"><use href="#chevron"/></svg></a>
+          <a class="action" href="assistance.html"><span>Contacter l’assistance</span><svg aria-hidden="true"><use href="#chevron"/></svg></a>
         </div></div>
       </details>
     </section>

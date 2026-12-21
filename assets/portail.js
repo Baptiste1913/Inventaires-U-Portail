@@ -120,3 +120,27 @@
     }
   });
 })();
+
+// Le bandeau du portail reste indépendant de la Smart App Banner de Safari.
+(() => {
+  const bar = document.querySelector('.testflight-bar');
+  const header = document.querySelector('.header');
+  if (!bar || !header || !('IntersectionObserver' in window)) return;
+  const key = 'iu-portail:masquer-testflight';
+  try {
+    if (sessionStorage.getItem(key) === '1') return;
+  } catch {}
+  const observer = new IntersectionObserver(([entry]) => {
+    const visible = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+    bar.inert = !visible;
+    bar.classList.toggle('visible', visible);
+  });
+  bar.inert = true;
+  bar.hidden = false;
+  observer.observe(header);
+  bar.querySelector('.dismiss').addEventListener('click', () => {
+    observer.disconnect();
+    bar.hidden = true;
+    try { sessionStorage.setItem(key, '1'); } catch {}
+  });
+})();
