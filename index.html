@@ -40,13 +40,26 @@ main{
 }
 @media(min-width:681px){.header{padding-inline:24px}}
 @media(min-width:900px){.header{width:calc(100% - 40px);max-width:920px;margin-top:20px;border-radius:18px 18px 0 0}}
-.panel{display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;padding:40px 14px 32px}
-.panel:before{content:"";position:absolute;inset:0 0 auto;height:36px;background:linear-gradient(white,transparent);z-index:1;pointer-events:none}
+/* L’indicateur reste hors du flux pour garder la carte sur son axe d’origine. */
+.panel{display:grid;place-items:center;position:relative;isolation:isolate;padding:18px 14px 32px}
+.panel:before{content:"";position:absolute;inset:0 0 auto;height:36px;background:linear-gradient(white,transparent);z-index:-1;pointer-events:none}
 section{width:min(100%,414px);position:relative;text-align:center;isolation:isolate}
-.steps{position:absolute;bottom:calc(100% + 17px);left:0;right:0;margin:auto;width:67px;height:4px;display:flex;gap:7px;pointer-events:none}
-.steps i,.steps::after{width:30px;border-radius:4px;background:#cbd9de}
-.steps::after{content:"";position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#168ca4,#178979)}
+/* Finition de la barre de chargement de l’application, en deux étapes. */
+.steps{
+  position:absolute;bottom:calc(100% + 14px);left:0;right:0;margin:auto;pointer-events:none;
+  display:flex;gap:7px;width:73px;height:12px;padding:2px;overflow:hidden;
+  border:1px solid #aab0b6;border-radius:999px;background:linear-gradient(180deg,#626a72,#4b535b);
+  box-shadow:inset 0 1px 3px rgba(28,34,40,.17),0 1px 0 rgba(255,255,255,.82);
+}
+.steps i,.steps::after{width:30px;border-radius:999px;background:rgba(255,255,255,.18)}
+.steps::after{
+  content:"";position:absolute;inset:2px auto 2px 2px;
+  background:linear-gradient(90deg,#dce0e4,#f3f5f6 58%,#fff);
+  box-shadow:0 0 5px rgba(248,250,252,.45),0 0 2px rgba(255,255,255,.64);
+}
 .ready .steps::after{transform:translateX(37px)}
+@media(max-height:560px),(orientation:landscape) and (max-height:740px){.steps{bottom:calc(100% + 6px)}}
+@media(forced-colors:active){.steps::after{background:Highlight;forced-color-adjust:none}}
 /* Deux halos frôlent le bord supérieur et le bord inférieur.
    Le masque garde la diffusion près de la carte, même sur grand écran. */
 .lights{
@@ -136,7 +149,7 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 @media(prefers-reduced-motion:reduce){.primary,.primary::before,.primary:active::before{transition:none}}
 aside{display:none}
 @media(min-width:780px) and (hover:hover){aside{display:flex;gap:14px;align-items:center;margin-top:22px;text-align:left;padding:0 3px 12px}aside img{border-radius:14px}aside p{font-size:13px}aside b{display:block;color:#273039;margin-bottom:4px}}
-@media(max-height:630px){.panel{padding-block:36px 16px}article{padding-top:19px}.icon{width:66px;height:66px}h2{margin-top:12px}.primary{margin-top:18px}}
+@media(max-height:630px){article{padding-top:19px}.icon{width:66px;height:66px}h2{margin-top:12px}.primary{margin-top:18px}}
 /* Le mouvement de l’accueil ne redémarre jamais pendant le morphing.
    Les enveloppes internes portent le déplacement et le changement de couleur. */
 @media(prefers-reduced-motion:no-preference){
@@ -217,7 +230,7 @@ aside{display:none}
       </span>
     </a>
     <p class="guide"><span>Dans TestFlight, touchez <b>Accepter</b>, puis <b>Installer</b>.</span></p>
-    <p class="first"><span class="extra"><button type="button" id="return-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Retour à TestFlight</button></span></p>
+    <p class="first"><span class="extra"><button type="button" id="return-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Je n’ai pas TestFlight</button></span></p>
     <aside><img alt="Invitation TestFlight" width="111" height="111" src="assets/invitation.svg"><p><b>Sur votre iPhone</b>Scannez ce code avec l’appareil photo pour ouvrir l’invitation.</p></aside>
   </div>
 </article>
