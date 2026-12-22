@@ -72,7 +72,7 @@ article{display:grid;border:1px solid #fffffff0;border-radius:20px;padding:31px 
 .stage{grid-area:1/1;min-width:0}
 .stage[inert]{visibility:hidden;pointer-events:none}
 .stage.exiting[inert]{visibility:visible;z-index:1}
-.exiting .primary,.exiting .primary:before{background:none;box-shadow:none;border-color:transparent;transition:none}
+.exiting .primary{background:none;box-shadow:none;border-color:transparent;transition:none}
 .exiting .first{border-color:transparent}
 .exiting .primary svg{visibility:hidden}
 @supports(grid-template-rows:subgrid){
@@ -87,11 +87,22 @@ p{font-size:14px;line-height:1.46;color:#58646d;text-wrap:pretty}
 .sub{font-weight:550;color:#5d6e79}
 a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;color:#116f7c;text-underline-offset:3px}
 a:focus-visible{outline:2px solid #147b87;outline-offset:3px}
-.primary{position:relative;display:flex;align-items:center;justify-content:center;min-height:55px;gap:10px;padding:10px 12px;color:#28343d;background:linear-gradient(90deg,#269ebc,#349b8c);border-radius:14px;font-size:14px;font-weight:800;text-decoration:none;margin:24px auto 13px;isolation:isolate;box-shadow:-3px -3px 7px #fffffffa,-6px -6px 13px #ffffff99,4px 5px 11px #5b949b47,1px 2px 4px #487e882b,inset 0 1px #ffffff7a;transition:transform .32s cubic-bezier(.2,1.35,.4,1),box-shadow .3s ease}
-.primary>span{display:inline-flex;align-items:center;gap:10px}
-.primary:before{content:"";position:absolute;inset:1px;border-radius:13px;border:1px solid #007583;background:linear-gradient(145deg,#fff,#f8fafb 34%,#e5ebef);z-index:-1}
-.primary:active{transform:scale(.984);transition-duration:.11s;box-shadow:0 1px 3px #487e881f}
-.primary:active:before{background:linear-gradient(145deg,#e8edf1,#edf1f4 34%,#f7f9fa)}
+/* Peindre le centre et les deux filets sur le lien, y compris pendant l’appui. */
+.primary{
+  position:relative;display:flex;align-items:center;justify-content:center;min-height:55px;gap:10px;
+  padding:1px;border:1px solid transparent;border-top-color:#ffffff7a;border-radius:14px;
+  --surface:linear-gradient(145deg,#fff,#f8fafb 34%,#e5ebef);
+  background:var(--surface) content-box,linear-gradient(#007583,#007583) padding-box,
+    linear-gradient(90deg,#269ebc,#349b8c) border-box #fff;
+  color:#28343d;font-size:14px;font-weight:800;text-decoration:none;margin:24px auto 13px;isolation:isolate;
+  box-shadow:-3px -3px 7px #fffffffa,-6px -6px 13px #ffffff99,4px 5px 11px #5b949b47,1px 2px 4px #487e882b;
+  transition:transform .32s cubic-bezier(.2,1.35,.4,1),box-shadow .3s ease,border-top-color .3s ease;
+}
+.primary>span{display:inline-flex;align-items:center;gap:10px;padding:8px 10px}
+.primary:active{
+  --surface:linear-gradient(145deg,#e8edf1,#edf1f4 34%,#f7f9fa);
+  transform:scale(.984);transition-duration:.11s;box-shadow:0 1px 3px #487e881f;border-top-color:transparent;
+}
 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
 .guide{font-size:13px;line-height:1.55;text-wrap:balance;min-height:3.1em;display:grid;place-items:center}
