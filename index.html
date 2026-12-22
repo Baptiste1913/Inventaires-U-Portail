@@ -40,9 +40,13 @@ main{
 }
 @media(min-width:681px){.header{padding-inline:24px}}
 @media(min-width:900px){.header{width:calc(100% - 40px);max-width:920px;margin-top:20px;border-radius:18px 18px 0 0}}
-.panel{display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;padding:18px 14px 32px}
+.panel{display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;padding:40px 14px 32px}
 .panel:before{content:"";position:absolute;inset:0 0 auto;height:36px;background:linear-gradient(white,transparent);z-index:1;pointer-events:none}
 section{width:min(100%,414px);position:relative;text-align:center;isolation:isolate}
+.steps{position:absolute;bottom:calc(100% + 17px);left:0;right:0;margin:auto;width:67px;height:4px;display:flex;gap:7px;pointer-events:none}
+.steps i,.steps::after{width:30px;border-radius:4px;background:#cbd9de}
+.steps::after{content:"";position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#168ca4,#178979)}
+.ready .steps::after{transform:translateX(37px)}
 /* Deux halos frôlent le bord supérieur et le bord inférieur.
    Le masque garde la diffusion près de la carte, même sur grand écran. */
 .lights{
@@ -122,7 +126,9 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .guide{font-size:13px;line-height:1.55;text-wrap:balance;min-height:3.1em;display:grid;place-items:center}
 .guide b{color:#28343d}
 .first{border-top:1px solid rgba(148,173,188,.06);margin:12px 0 0;padding:16px 0 9px;font-size:13px;text-wrap:balance}
-.first a{display:inline-flex;align-items:center;gap:4px;font-weight:700;min-height:44px;padding:12px 0;margin:-9px 0 -7px}
+.first button{background:none;border:0;font:inherit;color:#116f7c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.first button:focus-visible{outline:2px solid #147b87;outline-offset:3px}
+.first a,.first button{display:inline-flex;align-items:center;gap:4px;font-weight:700;min-height:44px;padding:12px 0;margin:-9px 0 -7px}
 .first svg{width:13px;height:13px}
 .first{min-height:76px;display:grid;place-items:center}
 .extra{display:grid;justify-items:center}
@@ -130,15 +136,28 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 @media(prefers-reduced-motion:reduce){.primary,.primary::before,.primary:active::before{transition:none}}
 aside{display:none}
 @media(min-width:780px) and (hover:hover){aside{display:flex;gap:14px;align-items:center;margin-top:22px;text-align:left;padding:0 3px 12px}aside img{border-radius:14px}aside p{font-size:13px}aside b{display:block;color:#273039;margin-bottom:4px}}
-@media(max-height:630px){article{padding-top:19px}.icon{width:66px;height:66px}h2{margin-top:12px}.primary{margin-top:18px}}
+@media(max-height:630px){.panel{padding-block:36px 16px}article{padding-top:19px}.icon{width:66px;height:66px}h2{margin-top:12px}.primary{margin-top:18px}}
 /* Le mouvement de l’accueil ne redémarre jamais pendant le morphing.
    Les enveloppes internes portent le déplacement et le changement de couleur. */
 @media(prefers-reduced-motion:no-preference){
+  .steps::after{transition:transform .9s cubic-bezier(.42,0,.18,1)}
+  .header .logo,.header .brand,.opening .steps,.opening article,.opening #start > *{
+    animation:appear .35s cubic-bezier(.2,.72,.24,1) backwards;
+  }
+  .header .brand{animation-delay:45ms}
+  .opening .steps{animation-delay:55ms}
+  .opening article{animation-duration:440ms;animation-delay:35ms;--entry:translateY(12px) scale(.978)}
+  .opening #start .icon{animation-delay:80ms;animation-duration:420ms;--entry:perspective(500px) translateZ(-55px) translateY(6px)}
+  .opening #start > :not(.icon){animation-delay:130ms}
   .lights i:nth-child(1){animation:iuHomeBackdropRed 10s ease-in-out -2s infinite}
   .lights i:nth-child(2){animation:iuHomeBackdropBlue 13s ease-in-out -6s infinite}
   .lights i:nth-child(3){animation:iuHomeBackdropGreen 17s ease-in-out -11s infinite}
   .lights b{transition:transform 1.16s cubic-bezier(.36,0,.14,1)}
   .lights b:before,.lights b:after{transition:opacity 1.04s cubic-bezier(.38,0,.22,1)}
+}
+@keyframes appear{
+  from{opacity:0;transform:var(--entry,translateY(6px))}
+  to{opacity:1;transform:none}
 }
 @keyframes iuHomeBackdropRed{
  0%,100%{opacity:.72;transform:translate3d(0,0,0) scale(1.04);}
@@ -165,7 +184,8 @@ aside{display:none}
     <h1>UTILITAIRE D’INVENTAIRE</h1>
   </div>
 </header>
-<div class="panel"><section>
+<div class="panel"><section class="opening">
+<div class="steps" role="progressbar" aria-label="Installation" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Étape 1 sur 2, TestFlight"><i></i><i></i></div>
 <div class="lights" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <article>
   <div id="start" class="stage">
@@ -197,7 +217,7 @@ aside{display:none}
       </span>
     </a>
     <p class="guide"><span>Dans TestFlight, touchez <b>Accepter</b>, puis <b>Installer</b>.</span></p>
-    <p class="first"><span class="extra"><span>Vous n’avez pas TestFlight ?</span><span><a href="https://apps.apple.com/fr/app/testflight/id899247664">Téléchargez TestFlight</a>, puis revenez ici.</span></span></p>
+    <p class="first"><span class="extra"><button type="button" id="return-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Retour à TestFlight</button></span></p>
     <aside><img alt="Invitation TestFlight" width="111" height="111" src="assets/invitation.svg"><p><b>Sur votre iPhone</b>Scannez ce code avec l’appareil photo pour ouvrir l’invitation.</p></aside>
   </div>
 </article>
@@ -208,7 +228,9 @@ aside{display:none}
 (() => {
   const start = document.getElementById('start');
   const invitation = document.getElementById('invitation');
-  const install = invitation.querySelector('.primary');
+  const section = document.querySelector('section');
+  const steps = section.querySelector('.steps');
+  const returnStart = document.getElementById('return-start');
   const skip = document.getElementById('skip');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'iu-portail:retour-testflight';
@@ -216,6 +238,7 @@ aside{display:none}
   let away = false;
   let fallback;
   let frame;
+  let stopMorph;
 
   function remember(waiting) {
     try {
@@ -226,18 +249,18 @@ aside{display:none}
 
   // Chaque paire partage une trajectoire et une taille intermédiaire.
   // Les mesures sont lues avant l’animation, jamais pendant le défilement.
-  function morph() {
+  function morph(source, target) {
     const pairs = ['.icon', 'h2', '.sub', '.primary .label', '.primary svg',
       '.guide span', '.extra', 'aside img', 'aside p'].map(selector => {
-      const from = start.querySelector(selector);
-      const to = invitation.querySelector(selector);
+      const from = source.querySelector(selector);
+      const to = target.querySelector(selector);
       return { selector, from, to, a:from.getBoundingClientRect(), b:to.getBoundingClientRect() };
     });
     const running = [];
     function animate(node, frames, delay=0, duration=900) {
       running.push(node.animate(frames, {duration, delay, fill:'both', easing:'cubic-bezier(.42,0,.18,1)'}));
     }
-    start.classList.add('exiting');
+    source.classList.add('exiting');
     for (const [index, pair] of pairs.entries()) {
       const {selector, from, to, a, b} = pair;
       if (!a.width || !b.width) continue;
@@ -273,26 +296,44 @@ aside{display:none}
       animate(from, [crisp,{...crisp,offset:.10},{...out,offset:.62},out],delay);
       animate(to, [enter,{...enter,offset:.34},{...crisp,offset:.92},crisp],delay);
     }
-    Promise.allSettled(running.map(animation => animation.finished)).then(() => {
-      start.classList.remove('exiting');
+    // Un retour immédiat peut interrompre cette transition avant sa fin.
+    const cleanup = () => {
+      if (stopMorph !== cleanup) return;
+      stopMorph = null;
+      source.classList.remove('exiting');
       running.forEach(animation => animation.cancel());
-    });
+    };
+    stopMorph = cleanup;
+    Promise.allSettled(running.map(animation => animation.finished)).then(cleanup);
+  }
+
+  function showStage(target) {
+    const forward = target === invitation;
+    const source = forward ? start : invitation;
+    if (source.hasAttribute('inert')) return;
+    clearTimeout(fallback);
+    cancelAnimationFrame(frame);
+    pending = false;
+    away = false;
+    remember(false);
+    section.classList.remove('opening');
+    if (stopMorph) stopMorph();
+    const moveFocus = source.contains(document.activeElement);
+    target.removeAttribute('inert');
+    target.removeAttribute('aria-hidden');
+    if (!motion.matches && source.animate) morph(source, target);
+    if (moveFocus) target.querySelector('.primary').focus({preventScroll:true});
+    source.setAttribute('inert', '');
+    source.setAttribute('aria-hidden', 'true');
+    section.classList.toggle('ready', forward);
+    const label = forward ? 'Étape 2 sur 2, Inventaires U' : 'Étape 1 sur 2, TestFlight';
+    steps.setAttribute('aria-valuenow', forward ? '2' : '1');
+    steps.setAttribute('aria-valuetext', label);
+    section.querySelector('.live').textContent = label;
   }
 
   function showInvitation() {
-    if (!pending || document.hidden) return;
-    clearTimeout(fallback);
-    pending = false;
-    remember(false);
-    const moveFocus = start.contains(document.activeElement);
-    invitation.removeAttribute('inert');
-    invitation.removeAttribute('aria-hidden');
-    if (!motion.matches && start.animate) morph();
-    start.setAttribute('inert', '');
-    start.setAttribute('aria-hidden', 'true');
-    document.querySelector('section').classList.add('ready');
-    if (moveFocus) install.focus({preventScroll:true});
-    document.querySelector('.live').textContent = 'Vous pouvez maintenant installer Inventaires U depuis TestFlight.';
+    if (pending && !document.hidden) showStage(invitation);
   }
 
   function leave() {
@@ -328,9 +369,9 @@ aside{display:none}
   skip.addEventListener('click', event => {
     if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    pending = true;
-    showInvitation();
+    showStage(invitation);
   });
+  returnStart.addEventListener('click', () => showStage(start));
 
   window.addEventListener('pagehide', leave);
   window.addEventListener('blur', leave);
