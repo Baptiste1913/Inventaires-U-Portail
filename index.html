@@ -44,22 +44,28 @@ main{
 .panel{display:grid;place-items:center;position:relative;isolation:isolate;padding:18px 14px 32px}
 .panel:before{content:"";position:absolute;inset:0 0 auto;height:36px;background:linear-gradient(white,transparent);z-index:-1;pointer-events:none}
 section{width:min(100%,414px);position:relative;text-align:center;isolation:isolate}
-/* Deux traits séparés. Seul le repère actif porte le double filet du bouton. */
+/* Les deux pastilles restent fixes et visibles à travers le contour. */
 .steps{
-  --length:20px;--gap:6px;position:absolute;bottom:calc(100% + 15px);left:0;right:0;margin:auto;
-  display:flex;gap:var(--gap);width:max-content;height:8px;align-items:center;pointer-events:none;
+  --length:12px;--gap:5px;position:absolute;bottom:calc(100% + 14px);left:0;right:0;margin:auto;
+  display:flex;gap:var(--gap);padding:3px;width:max-content;align-items:center;pointer-events:none;
 }
-.steps i{width:var(--length);height:4px;border-radius:999px;background:#cbd9de}
-.steps::after{
-  content:"";position:absolute;inset:0 auto 0 0;width:var(--length);padding:1px;
+.steps i{width:var(--length);height:4px;border-radius:999px;background:#cbd9de;opacity:.55}
+.step-ring{
+  position:absolute;inset:0 auto 0 0;width:calc(var(--length) + 6px);border-radius:999px;
+  transform:translate3d(0,0,0);transform-origin:center;
+}
+/* Les deux filets et le reflet du bouton Installer, sans sa surface centrale. */
+.step-ring::before{
+  content:"";position:absolute;inset:0;box-sizing:border-box;padding:1px;
   border:1px solid transparent;border-radius:999px;
-  background:linear-gradient(145deg,#fff,#f8fafb 34%,#e5ebef) content-box,
-    linear-gradient(#007583,#007583) padding-box,linear-gradient(90deg,#269ebc,#349b8c) border-box #fff;
-  box-sizing:border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.48),-1px -1px 3px #fff,1px 2px 4px rgba(91,148,155,.24);
+  background:linear-gradient(#007583,#007583) padding-box,linear-gradient(90deg,#269ebc,#349b8c) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
 }
-.ready .steps::after{transform:translateX(calc(var(--length) + var(--gap)))}
+.step-ring::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.48)}
+.ready .step-ring{transform:translate3d(calc(var(--length) + var(--gap)),0,0)}
 @media(max-height:560px),(orientation:landscape) and (max-height:740px){.steps{bottom:calc(100% + 6px)}}
-@media(forced-colors:active){.steps::after{background:Highlight;forced-color-adjust:none}}
+@media(forced-colors:active){.step-ring::before{background:Highlight;forced-color-adjust:none}.steps i{background:CanvasText;forced-color-adjust:none}}
 /* Deux halos frôlent le bord supérieur et le bord inférieur.
    Le masque garde la diffusion près de la carte, même sur grand écran. */
 .lights{
@@ -153,7 +159,6 @@ aside{display:none}
 /* Le mouvement de l’accueil ne redémarre jamais pendant le morphing.
    Les enveloppes internes portent le déplacement et le changement de couleur. */
 @media(prefers-reduced-motion:no-preference){
-  .steps::after{transition:transform .9s cubic-bezier(.42,0,.18,1)}
   .header .logo,.header .brand,.opening .steps,.opening article,.opening #start > *{
     animation:appear .35s cubic-bezier(.2,.72,.24,1) backwards;
   }
@@ -198,7 +203,7 @@ aside{display:none}
   </div>
 </header>
 <div class="panel"><section class="opening">
-<div class="steps" role="progressbar" aria-label="Installation" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Étape 1 sur 2, TestFlight"><i></i><i></i></div>
+<div class="steps" role="progressbar" aria-label="Installation" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Étape 1 sur 2, TestFlight"><i></i><i></i><span class="step-ring" aria-hidden="true"></span></div>
 <div class="lights" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <article>
   <div id="start" class="stage">
@@ -243,6 +248,7 @@ aside{display:none}
   const invitation = document.getElementById('invitation');
   const section = document.querySelector('section');
   const steps = section.querySelector('.steps');
+  const ring = steps.querySelector('.step-ring');
   const returnStart = document.getElementById('return-start');
   const skip = document.getElementById('skip');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -320,6 +326,29 @@ aside{display:none}
     Promise.allSettled(running.map(animation => animation.finished)).then(cleanup);
   }
 
+  // Trajectoire horizontale du filtre Alertes, deux fois plus lente.
+  function moveRing(forward) {
+    // Repartir du contour visible si le sens change en cours de trajet.
+    const from = ring.getBoundingClientRect();
+    ring.getAnimations?.().forEach(animation => animation.cancel());
+    section.classList.toggle('ready', forward);
+    if (motion.matches || !ring.animate) return;
+    const to = ring.getBoundingClientRect();
+    if (!to.width || !to.height) return;
+    const x = to.left - steps.getBoundingClientRect().left;
+    const dx = from.left + from.width/2 - to.left - to.width/2;
+    const stretch = Math.min(.32, Math.abs(dx)/275);
+    const sx = from.width/to.width, sy = from.height/to.height;
+    const frame = (offset,tx,w,h) => ({offset,transform:
+      'translate3d('+tx+'px,0,0) scale('+w+','+h+')'});
+    ring.animate([
+      frame(0,x+dx,sx,sy),
+      frame(.42,x+dx/2,(sx+1)/2*(1+stretch),(sy+1)/2*(1-stretch*.64)),
+      frame(.76,x,1+stretch*.13,1+stretch*.07),
+      frame(1,x,1,1)
+    ], {duration:960,easing:'cubic-bezier(.22,.72,.24,1)'});
+  }
+
   function showStage(target) {
     const forward = target === invitation;
     const source = forward ? start : invitation;
@@ -338,7 +367,7 @@ aside{display:none}
     if (moveFocus) target.querySelector('.primary').focus({preventScroll:true});
     source.setAttribute('inert', '');
     source.setAttribute('aria-hidden', 'true');
-    section.classList.toggle('ready', forward);
+    moveRing(forward);
     const label = forward ? 'Étape 2 sur 2, Inventaires U' : 'Étape 1 sur 2, TestFlight';
     steps.setAttribute('aria-valuenow', forward ? '2' : '1');
     steps.setAttribute('aria-valuetext', label);
