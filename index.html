@@ -90,18 +90,32 @@ a:focus-visible{outline:2px solid #147b87;outline-offset:3px}
 /* Peindre le centre et les deux filets sur le lien, y compris pendant l’appui. */
 .primary{
   position:relative;display:flex;align-items:center;justify-content:center;min-height:55px;gap:10px;
-  padding:1px;border:1px solid transparent;border-top-color:#ffffff7a;border-radius:14px;
+  padding:1px;border:1px solid transparent;border-radius:14px;
   --surface:linear-gradient(145deg,#fff,#f8fafb 34%,#e5ebef);
   background:var(--surface) content-box,linear-gradient(#007583,#007583) padding-box,
     linear-gradient(90deg,#269ebc,#349b8c) border-box #fff;
   color:#28343d;font-size:14px;font-weight:800;text-decoration:none;margin:24px auto 13px;isolation:isolate;
-  box-shadow:-3px -3px 7px #fffffffa,-6px -6px 13px #ffffff99,4px 5px 11px #5b949b47,1px 2px 4px #487e882b;
-  transition:transform .32s cubic-bezier(.2,1.35,.4,1),box-shadow .3s ease,border-top-color .3s ease;
+  box-shadow:-3px -3px 7px rgba(255,255,255,.98),-6px -6px 13px rgba(255,255,255,.60),
+    4px 5px 11px rgba(91,148,155,.28),1px 2px 4px rgba(72,126,136,.17);
+  transition:transform .32s cubic-bezier(.2,1.35,.4,1),box-shadow .3s cubic-bezier(.2,.8,.2,1);
 }
+/* Même reflet continu que « Démarrer un inventaire ». Le fond reste sur le lien. */
+.primary::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48);
+  transition:box-shadow .3s cubic-bezier(.2,.8,.2,1);
+}
+.primary:active::before{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32);
+  transition:box-shadow .11s ease-out;
+}
+.exiting .primary::before{content:none}
 .primary>span{display:inline-flex;align-items:center;gap:10px;padding:8px 10px}
 .primary:active{
   --surface:linear-gradient(145deg,#e8edf1,#edf1f4 34%,#f7f9fa);
-  transform:scale(.984);transition-duration:.11s;box-shadow:0 1px 3px #487e881f;border-top-color:transparent;
+  transform:scale(.984);transition-duration:.11s;
+  box-shadow:-3px -3px 7px rgba(255,255,255,0),-6px -6px 13px rgba(255,255,255,0),
+    4px 5px 11px rgba(91,148,155,0),1px 1px 3px rgba(72,126,136,.12);
 }
 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
@@ -113,7 +127,7 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .first{min-height:76px;display:grid;place-items:center}
 .extra{display:grid;justify-items:center}
 .live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(prefers-reduced-motion:reduce){.primary{transition:none}}
+@media(prefers-reduced-motion:reduce){.primary,.primary::before,.primary:active::before{transition:none}}
 aside{display:none}
 @media(min-width:780px) and (hover:hover){aside{display:flex;gap:14px;align-items:center;margin-top:22px;text-align:left;padding:0 3px 12px}aside img{border-radius:14px}aside p{font-size:13px}aside b{display:block;color:#273039;margin-bottom:4px}}
 @media(max-height:630px){article{padding-top:19px}.icon{width:66px;height:66px}h2{margin-top:12px}.primary{margin-top:18px}}
