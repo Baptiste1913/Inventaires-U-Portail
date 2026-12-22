@@ -69,14 +69,16 @@ section{width:min(100%,414px);position:relative;text-align:center;isolation:isol
 .ready .lights i:nth-child(2) b{transform:translate(-28%,8%) scale(1.1)}
 .ready .lights i:nth-child(3) b{transform:translate(12%,-3%) scale(1.04)}
 article{display:grid;border:1px solid #fffffff0;border-radius:20px;padding:31px 21px 8px;background:linear-gradient(125deg,#ffffff95,#ffffffc4);box-shadow:0 23px 30px -18px #5369791d;isolation:isolate}
-.icon{width:88px;height:88px;border-radius:22.37%;display:block;margin:auto;box-shadow:0 5px 15px #273d5024,0 0 0 1px #ffffffbb}
-/* Reflet intérieur de TestFlight adapté au fond gris de l’icône Inventaires U. */
-.app-icon{position:relative}
-.app-icon img{display:block;width:100%;height:100%;border-radius:inherit}
-.app-icon::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.92),inset 0 -1px 1px rgba(255,255,255,.72),
-    inset 0 0 0 1px rgba(255,255,255,.38),inset 0 0 3px rgba(255,255,255,.36);
+.icon{width:88px;height:88px;border-radius:22.37%;display:block;overflow:hidden;margin:auto;box-shadow:0 5px 15px #273d5024,0 0 0 1px #ffffffbb}
+.icon img{display:block;width:100%;height:100%}
+/* Une seule silhouette pour les deux icônes. Le fond sous les pixels
+   semi-transparents de TestFlight évite de découper son bord deux fois. */
+@supports (mask-image:linear-gradient(white,white)) or (-webkit-mask-image:linear-gradient(white,white)){
+  .icon-mask #start .icon img{background:linear-gradient(#0abcff,#2875ff)}
+  .icon-mask .icon img{
+    -webkit-mask:url("assets/testflight-installation.png") center / 100% 100% no-repeat;
+    mask:url("assets/testflight-installation.png") center / 100% 100% no-repeat;
+  }
 }
 .stage{grid-area:1/1;min-width:0}
 .stage[inert]{visibility:hidden;pointer-events:none}
@@ -191,7 +193,7 @@ aside{display:none}
 <div class="lights" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <article>
   <div id="start" class="stage">
-    <img class="icon" alt="" width="88" height="88" src="assets/testflight-installation.png">
+    <span class="icon"><img alt="" width="88" height="88" src="assets/testflight-installation.png"></span>
     <div class="identity">
       <h2>TestFlight</h2>
       <p class="sub">Apple</p>
@@ -208,7 +210,7 @@ aside{display:none}
     <aside><img alt="QR code du portail d’installation" width="111" height="111" src="assets/portail-installation.svg"><p><b>Continuer sur iPhone</b>Scannez ce code pour ouvrir le portail sur votre iPhone.</p></aside>
   </div>
   <div id="invitation" class="stage" inert aria-hidden="true">
-    <span class="icon app-icon"><img alt="" width="88" height="88" src="assets/inventaires-u.png"></span>
+    <span class="icon"><img alt="" width="88" height="88" src="assets/inventaires-u.png"></span>
     <div class="identity">
       <h2>Inventaires U</h2>
       <p class="sub">Utilitaire d’inventaire</p>
@@ -231,6 +233,11 @@ aside{display:none}
   const start = document.getElementById('start');
   const invitation = document.getElementById('invitation');
   const section = document.querySelector('section');
+  // Garder les coins CSS si le PNG de référence n’est pas disponible.
+  const testFlightIcon = start.querySelector('.icon img');
+  const useIconMask = () => section.classList.add('icon-mask');
+  if (testFlightIcon.naturalWidth) useIconMask();
+  else testFlightIcon.addEventListener('load', useIconMask, {once:true});
   const returnStart = document.getElementById('return-start');
   const skip = document.getElementById('skip');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
