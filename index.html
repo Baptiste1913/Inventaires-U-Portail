@@ -44,23 +44,20 @@ main{
 .panel{display:grid;place-items:center;position:relative;isolation:isolate;padding:18px 14px 32px}
 .panel:before{content:"";position:absolute;inset:0 0 auto;height:36px;background:linear-gradient(white,transparent);z-index:-1;pointer-events:none}
 section{width:min(100%,414px);position:relative;text-align:center;isolation:isolate}
-/* Même surface et double filet que « Démarrer un inventaire ». */
+/* Deux traits séparés. Seul le repère actif porte le double filet du bouton. */
 .steps{
-  position:absolute;bottom:calc(100% + 14px);left:0;right:0;margin:auto;pointer-events:none;
-  display:flex;justify-content:center;align-items:center;gap:7px;width:73px;height:12px;padding:1px;overflow:hidden;
+  --length:20px;--gap:6px;position:absolute;bottom:calc(100% + 15px);left:0;right:0;margin:auto;
+  display:flex;gap:var(--gap);width:max-content;height:8px;align-items:center;pointer-events:none;
+}
+.steps i{width:var(--length);height:4px;border-radius:999px;background:#cbd9de}
+.steps::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:var(--length);padding:1px;
   border:1px solid transparent;border-radius:999px;
   background:linear-gradient(145deg,#fff,#f8fafb 34%,#e5ebef) content-box,
     linear-gradient(#007583,#007583) padding-box,linear-gradient(90deg,#269ebc,#349b8c) border-box #fff;
-  box-shadow:-1px -1px 3px #fff,1px 2px 4px rgba(91,148,155,.24);
+  box-sizing:border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.48),-1px -1px 3px #fff,1px 2px 4px rgba(91,148,155,.24);
 }
-.steps::before{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.48)}
-.steps i,.steps::after{width:30px;height:6px;border-radius:999px;background:rgba(0,117,131,.09)}
-.steps::after{
-  content:"";position:absolute;top:2px;left:2px;
-  background:linear-gradient(90deg,#269ebc,#007583);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32);
-}
-.ready .steps::after{transform:translateX(37px)}
+.ready .steps::after{transform:translateX(calc(var(--length) + var(--gap)))}
 @media(max-height:560px),(orientation:landscape) and (max-height:740px){.steps{bottom:calc(100% + 6px)}}
 @media(forced-colors:active){.steps::after{background:Highlight;forced-color-adjust:none}}
 /* Deux halos frôlent le bord supérieur et le bord inférieur.
